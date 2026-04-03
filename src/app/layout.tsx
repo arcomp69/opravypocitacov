@@ -22,12 +22,12 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   title: "A & R s.r.o. | IT služby a správa počítačov Trenčín",
   description:
-    "Komplexné IT služby pre firmy v Trenčíne a okolí. SLA servisné zmluvy, IT outsourcing, licencie Microsoft 365, Acronis Cyber Protect Cloud, Kerio Control.",
+    "Komplexné IT služby pre firmy v Trenčíne a okolí. Servisné zmluvy, IT outsourcing, licencie Microsoft 365, Acronis Cyber Protect Cloud, Kerio Control.",
   keywords: [
     "IT služby Trenčín",
     "správa počítačov",
     "IT outsourcing",
-    "SLA",
+    "servisné zmluvy",
     "Microsoft 365",
     "Acronis",
     "Kerio Control",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "A & R s.r.o. | IT služby a správa počítačov Trenčín",
     description:
-      "Komplexné IT služby pre firmy v Trenčíne a okolí. SLA servisné zmluvy, IT outsourcing, licencie Microsoft 365, Acronis Cyber Protect Cloud, Kerio Control.",
+      "Komplexné IT služby pre firmy v Trenčíne a okolí. Servisné zmluvy, IT outsourcing, licencie Microsoft 365, Acronis Cyber Protect Cloud, Kerio Control.",
     url: "https://opravypocitacov.sk",
     siteName: "opravypocitacov.sk",
     locale: "sk_SK",

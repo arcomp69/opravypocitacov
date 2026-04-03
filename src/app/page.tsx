@@ -46,6 +46,7 @@ import {
 } from "@/components/animate-in";
 import Image from "next/image";
 import Link from "next/link";
+import { HeroCircuitGlow } from "@/components/hero-circuit-glow";
 
 /* ─────────────────────────────── HEADER ─────────────────────────────── */
 
@@ -152,14 +153,26 @@ function MobileNav() {
 function Hero() {
   return (
     <section className="relative min-h-[100dvh] overflow-hidden pt-16">
-      <div className="hero-mesh noise absolute inset-0" />
-      <div className="grid-pattern absolute inset-0" />
+      {/* Chip background image */}
+      <div className="absolute inset-0">
+        <Image
+          src="/hero-bg.png"
+          alt=""
+          fill
+          className="object-cover object-right"
+          priority
+          quality={90}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/20" />
+      </div>
+
+      {/* GSAP animated light traces over chip */}
+      <HeroCircuitGlow />
+
+      <div className="noise absolute inset-0" />
 
       {/* Cursor-following glow */}
       <CursorGlow className="pointer-events-none fixed z-30 hidden h-[500px] w-[500px] rounded-full bg-primary/[0.03] blur-[100px] lg:block" />
-
-      {/* Animated floating shapes */}
-      <FloatingShapes />
 
       <div className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl items-center px-5 sm:px-8">
         <div className="w-full py-20 lg:py-0">
@@ -177,16 +190,14 @@ function Hero() {
               <AnimateIn variant="fade-up" delay={0.3} className="inline-block">
                 <span className="gradient-text">IT infraštruktúry</span>
               </AnimateIn>
-              <br />
-              <TextReveal delay={0.45}>pre firmy</TextReveal>
             </h1>
 
             <AnimateIn variant="fade-up" delay={0.5}>
               <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
                 Jeden kontaktný bod pre celú vašu IT infraštruktúru — od
-                serverov a sietí cez licencie Microsoft 365 až po zálohovanie a
-                bezpečnosť. Individuálne SLA zmluvy šité na mieru pre firmy od
-                1 do 200 zamestnancov.
+                serverov a sietí cez licencie Microsoft 365 až po zálohovanie
+                a bezpečnosť. Servisné zmluvy šité na mieru pre firmy od 1 do
+                200 zamestnancov.
               </p>
             </AnimateIn>
 
@@ -268,7 +279,7 @@ function Hero() {
 const services = [
   {
     icon: FileText,
-    title: "SLA zmluvy na mieru",
+    title: "Servisné zmluvy na mieru",
     description:
       "Individuálne servisné zmluvy s garantovanou dobou odozvy. Pravidelná údržba, monitoring a proaktívna starostlivosť o celú infraštruktúru.",
   },
@@ -846,7 +857,7 @@ function WhyUs() {
               icon: Users,
               title: "Pre firmy od 1 do 200 ľudí",
               description:
-                "Či ste živnostník s dvoma počítačmi alebo firma s desiatkami staníc a vlastným serverom — SLA zmluvu ušijeme na mieru presne vám.",
+                "Či ste živnostník s dvoma počítačmi alebo firma s desiatkami staníc a vlastným serverom — servisnú zmluvu ušijeme na mieru presne vám.",
             },
             {
               icon: Shield,
@@ -925,7 +936,7 @@ function About() {
                 {[
                   {
                     icon: FileText,
-                    value: "SLA",
+                    value: "Servis",
                     label: "Individuálne servisné zmluvy pre každého zákazníka",
                   },
                   {
