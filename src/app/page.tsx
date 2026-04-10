@@ -19,7 +19,7 @@ import {
   X,
   ArrowUpRight,
   Zap,
-  CircuitBoard,
+
   Globe,
   Camera,
   Database,
@@ -29,7 +29,6 @@ import {
   Clock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
   AnimateIn,
@@ -38,15 +37,13 @@ import {
   TextReveal,
   TiltCard,
   MagneticWrap,
-  Counter,
   ScrollProgress,
   CursorGlow,
-  FloatingShapes,
   GradientBorderCard,
 } from "@/components/animate-in";
 import Image from "next/image";
 import Link from "next/link";
-import { HeroCircuitGlow } from "@/components/hero-circuit-glow";
+import { HeroSvgPulse } from "@/components/hero-svg-pulse";
 
 /* ─────────────────────────────── HEADER ─────────────────────────────── */
 
@@ -72,6 +69,7 @@ function Header() {
             ["Servery", "#servery"],
             ["Tlačiarne", "#tlaciarne"],
             ["O nás", "#o-nas"],
+            ["Kontakt", "#kontakt"],
           ].map(([label, href]) => (
             <Link
               key={href}
@@ -82,15 +80,20 @@ function Header() {
             </Link>
           ))}
           <div className="ml-3 h-5 w-px bg-border" />
-          <Link href="#kontakt" className="ml-3">
+          <a
+            href="https://arcomp.techsaver.sk/?page="
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-3"
+          >
             <Button
               size="sm"
               className="h-8 gap-1.5 rounded-md px-4 text-xs font-medium"
             >
-              Kontakt
+              E-shop
               <ArrowUpRight className="h-3 w-3" />
             </Button>
-          </Link>
+          </a>
         </nav>
 
         <MobileNav />
@@ -105,13 +108,13 @@ function MobileNav() {
       <input type="checkbox" id="mobile-menu" className="peer hidden" />
       <label
         htmlFor="mobile-menu"
-        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-border/60 transition-colors hover:bg-accent peer-checked:hidden"
+        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-border transition-colors hover:bg-accent peer-checked:hidden"
       >
         <Menu className="h-4 w-4" />
       </label>
       <label
         htmlFor="mobile-menu"
-        className="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-border/60 bg-accent transition-colors peer-checked:flex"
+        className="hidden h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-border bg-accent transition-colors peer-checked:flex"
       >
         <X className="h-4 w-4" />
       </label>
@@ -123,6 +126,7 @@ function MobileNav() {
             ["Servery", "#servery"],
             ["Tlačiarne", "#tlaciarne"],
             ["O nás", "#o-nas"],
+            ["Kontakt", "#kontakt"],
           ].map(([label, href]) => (
             <label key={href} htmlFor="mobile-menu">
               <Link
@@ -135,12 +139,16 @@ function MobileNav() {
           ))}
           <Separator className="my-3" />
           <label htmlFor="mobile-menu">
-            <Link href="#kontakt">
+            <a
+              href="https://arcomp.techsaver.sk/?page="
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Button className="w-full" size="sm">
-                Kontaktujte nás
+                E-shop
                 <ArrowUpRight className="ml-1 h-3 w-3" />
               </Button>
-            </Link>
+            </a>
           </label>
         </nav>
       </div>
@@ -153,21 +161,27 @@ function MobileNav() {
 function Hero() {
   return (
     <section className="relative min-h-[100dvh] overflow-hidden pt-16">
-      {/* Chip background image */}
+      {/* SVG circuit lines background with pulse animation */}
       <div className="absolute inset-0">
-        <Image
-          src="/hero-bg.png"
+        {/* Base lines layer */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-traces.svg"
           alt=""
-          fill
-          className="object-cover object-right"
-          priority
-          quality={90}
+          className="absolute inset-0 h-full w-full object-cover object-right"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/20" />
+        {/* Animated glow pulse — expanding radial mask from chip core */}
+        <HeroSvgPulse />
+        {/* Static radial glow at chip core */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "radial-gradient(ellipse 20% 25% at 68% 33%, oklch(0.72 0.17 55 / 0.15), transparent 70%)",
+          }}
+        />
+        {/* Left fade for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
       </div>
-
-      {/* GSAP animated light traces over chip */}
-      <HeroCircuitGlow />
 
       <div className="noise absolute inset-0" />
 
@@ -196,8 +210,8 @@ function Hero() {
               <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
                 Jeden kontaktný bod pre celú vašu IT infraštruktúru — od
                 serverov a sietí cez licencie Microsoft 365 až po zálohovanie
-                a bezpečnosť. Servisné zmluvy šité na mieru pre firmy od 1 do
-                200 zamestnancov.
+                a bezpečnosť. Servisné zmluvy šité na mieru presne podľa
+                vašich potrieb.
               </p>
             </AnimateIn>
 
@@ -219,7 +233,7 @@ function Hero() {
                     <Button
                       variant="outline"
                       size="lg"
-                      className="h-12 rounded-lg border-border/60 px-7 text-sm hover:bg-accent"
+                      className="h-12 rounded-lg border-border px-7 text-sm hover:bg-accent"
                     >
                       Preskúmať služby
                     </Button>
@@ -249,23 +263,6 @@ function Hero() {
             </AnimateIn>
           </div>
 
-          {/* Side decoration */}
-          <div className="pointer-events-none absolute right-8 top-1/2 hidden -translate-y-1/2 lg:block">
-            <AnimateIn variant="fade-in" delay={0.6}>
-              <div className="relative h-80 w-80">
-                <div className="absolute inset-0 animate-pulse-glow rounded-2xl border border-primary/10 bg-primary/[0.03]" />
-                <div className="absolute inset-4 rounded-xl border border-primary/8" />
-                <div className="absolute inset-8 rounded-lg border border-dashed border-primary/10" />
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                  <CircuitBoard className="h-12 w-12 text-primary/20" />
-                </div>
-                <div className="absolute -left-1 -top-1 h-3 w-3 border-l-2 border-t-2 border-primary/30" />
-                <div className="absolute -right-1 -top-1 h-3 w-3 border-r-2 border-t-2 border-primary/30" />
-                <div className="absolute -bottom-1 -left-1 h-3 w-3 border-b-2 border-l-2 border-primary/30" />
-                <div className="absolute -bottom-1 -right-1 h-3 w-3 border-b-2 border-r-2 border-primary/30" />
-              </div>
-            </AnimateIn>
-          </div>
         </div>
       </div>
 
@@ -278,16 +275,10 @@ function Hero() {
 
 const services = [
   {
-    icon: FileText,
-    title: "Servisné zmluvy na mieru",
-    description:
-      "Individuálne servisné zmluvy s garantovanou dobou odozvy. Pravidelná údržba, monitoring a proaktívna starostlivosť o celú infraštruktúru.",
-  },
-  {
     icon: Headset,
     title: "IT outsourcing",
     description:
-      "Kompletné externé IT oddelenie pre vašu firmu. Helpdesk, správa používateľov a technická podpora pre všetkých zamestnancov.",
+      "Kompletné externé IT oddelenie pre vašu firmu. Helpdesk, správa používateľov, servisné zmluvy a technická podpora pre všetkých zamestnancov.",
   },
   {
     icon: Network,
@@ -386,19 +377,19 @@ function Services() {
           description="Pokrývame všetko od hardvéru cez softvér až po cloud. Nemusíte riešiť viacero dodávateľov — stačí zavolať nám."
         />
 
-        <StaggerContainer className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <StaggerContainer className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <StaggerItem key={service.title}>
               <TiltCard className="h-full">
                 <GradientBorderCard className="h-full">
-                  <div className="flex h-full flex-col p-5">
-                    <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-primary/15 bg-primary/8 text-primary transition-colors duration-300 group-hover:bg-primary/15">
-                      <service.icon className="h-[17px] w-[17px]" />
+                  <div className="flex h-full flex-col p-6">
+                    <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-primary/15 bg-primary/8 text-primary transition-colors duration-300 group-hover:bg-primary/15">
+                      <service.icon className="h-5 w-5" />
                     </div>
-                    <h3 className="mb-1.5 font-[family-name:var(--font-bricolage)] text-[14px] font-semibold leading-snug">
+                    <h3 className="mb-2 font-[family-name:var(--font-bricolage)] text-base font-semibold leading-snug">
                       {service.title}
                     </h3>
-                    <p className="text-[12px] leading-relaxed text-muted-foreground">
+                    <p className="text-sm leading-relaxed text-muted-foreground">
                       {service.description}
                     </p>
                   </div>
@@ -514,7 +505,7 @@ function Solutions() {
               delay={0.15 + i * 0.1}
             >
               <div
-                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border/60 bg-card/50 backdrop-blur-sm transition-all duration-300 hover:border-border"
+                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card backdrop-blur-sm transition-all duration-300 hover:border-border"
                 style={
                   {
                     "--sol-accent": solution.accent,
@@ -855,9 +846,9 @@ function WhyUs() {
             },
             {
               icon: Users,
-              title: "Pre firmy od 1 do 200 ľudí",
+              title: "Pre firmy každej veľkosti",
               description:
-                "Či ste živnostník s dvoma počítačmi alebo firma s desiatkami staníc a vlastným serverom — servisnú zmluvu ušijeme na mieru presne vám.",
+                "Či ste živnostník s dvoma počítačmi alebo veľká firma s desiatkami staníc a vlastným serverom — servisnú zmluvu ušijeme na mieru presne vám.",
             },
             {
               icon: Shield,
@@ -923,49 +914,12 @@ function About() {
             </h2>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground">
               AR COMP je značka spoločnosti A&nbsp;&&nbsp;R s.r.o. so sídlom v
-              Trenčíne. Špecializujeme sa na komplexnú správu IT pre firemných
-              zákazníkov — od malých kancelárií po stredné firmy s desiatkami
-              zamestnancov. Náš prístup je jednoduchý: poznáme vašu
-              infraštruktúru osobne a staráme sa o ňu, ako keby bola naša.
+              Trenčíne. Špecializujeme sa na komplexnú správu IT
+              infraštruktúry — od živnostníkov cez kancelárie až po
+              firmy s rozsiahlejšou IT infraštruktúrou. Náš prístup je
+              jednoduchý: poznáme vašu infraštruktúru osobne a staráme
+              sa o ňu, ako keby bola naša.
             </p>
-          </AnimateIn>
-
-          <AnimateIn variant="fade-up" delay={0.15}>
-            <div className="mt-12 rounded-xl border border-border/60 bg-card/50 p-8 backdrop-blur-sm">
-              <div className="grid gap-8 sm:grid-cols-3">
-                {[
-                  {
-                    icon: FileText,
-                    value: "Servis",
-                    label: "Individuálne servisné zmluvy pre každého zákazníka",
-                  },
-                  {
-                    icon: Users,
-                    value: "B2B",
-                    label:
-                      "Výhradné zameranie na firemných zákazníkov",
-                  },
-                  {
-                    icon: MapPin,
-                    value: "Trenčín",
-                    label:
-                      "Pôsobíme v Trenčíne a okolí s rýchlym výjazdom",
-                  },
-                ].map((stat) => (
-                  <div key={stat.value} className="text-center">
-                    <div className="mx-auto mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-primary/15 bg-primary/8 text-primary">
-                      <stat.icon className="h-[18px] w-[18px]" />
-                    </div>
-                    <div className="font-[family-name:var(--font-bricolage)] text-2xl font-extrabold text-primary">
-                      {stat.value}
-                    </div>
-                    <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </AnimateIn>
 
           {/* Partners strip */}
@@ -1021,80 +975,108 @@ function Contact() {
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground">
               Radi vám pripravíme nezáväznú ponuku IT služieb presne podľa
-              vašich potrieb a veľkosti firmy.
+              vašich potrieb.
             </p>
           </div>
         </AnimateIn>
 
-        <StaggerContainer
-          className="mx-auto mt-16 grid max-w-4xl gap-5 sm:grid-cols-3"
-          stagger={0.1}
-        >
-          {[
-            {
-              icon: Phone,
-              label: "Telefón",
-              value: "+421 911 996 699",
-              href: "tel:+421911996699",
-              sub: "Po – Pi: 8:00 – 17:00",
-            },
-            {
-              icon: Mail,
-              label: "E-mail",
-              value: "tn@opravypocitacov.sk",
-              href: "mailto:tn@opravypocitacov.sk",
-              sub: "Odpovieme do 24 hodín",
-            },
-            {
-              icon: MapPin,
-              label: "Pôsobnosť",
-              value: "Trenčín a okolie",
-              href: null,
-              sub: "Výjazd k zákazníkovi",
-            },
-          ].map((contact) => (
-            <StaggerItem key={contact.label}>
-              <div className="group relative overflow-hidden rounded-xl border border-border/60 bg-card/50 p-8 text-center backdrop-blur-sm transition-all duration-300 hover:border-primary/20">
-                <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-primary/15 bg-primary/8 text-primary transition-colors duration-300 group-hover:bg-primary/15">
-                  <contact.icon className="h-5 w-5" />
-                </div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
-                  {contact.label}
-                </p>
-                {contact.href ? (
-                  <a
-                    href={contact.href}
-                    className="mt-2 block text-lg font-semibold text-primary transition-colors hover:text-primary/80"
-                  >
-                    {contact.value}
-                  </a>
-                ) : (
-                  <p className="mt-2 text-lg font-semibold">{contact.value}</p>
-                )}
-                <p className="mt-1 text-[12px] text-muted-foreground">
-                  {contact.sub}
-                </p>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-
-        <AnimateIn variant="fade-up" delay={0.4}>
-          <div className="mx-auto mt-12 max-w-md text-center">
-            <MagneticWrap className="inline-block">
-              <a href="tel:+421911996699">
-                <Button
-                  size="lg"
-                  className="group h-12 gap-2 rounded-lg px-8 text-sm font-semibold shadow-[0_0_24px_oklch(0.72_0.14_220/0.2)] transition-all hover:shadow-[0_0_48px_oklch(0.72_0.14_220/0.35)]"
+        <div className="mt-16 grid gap-10 lg:grid-cols-2">
+          {/* Left: contact info */}
+          <AnimateIn variant="fade-up" delay={0.1}>
+            <div className="space-y-6">
+              {[
+                {
+                  icon: MapPin,
+                  label: "Adresa prevádzky",
+                  value: "Gen. Svobodu 1, OC Južanka",
+                  sub: "Predajňa AR COMP, Trenčín",
+                  href: "https://maps.google.com/?q=Gen.+Svobodu+1,+Trenčín,+OC+Južanka",
+                },
+                {
+                  icon: Phone,
+                  label: "Telefón",
+                  value: "+421 911 996 699",
+                  sub: "Po – Pi: 8:00 – 17:00",
+                  href: "tel:+421911996699",
+                },
+                {
+                  icon: Mail,
+                  label: "E-mail",
+                  value: "tn@opravypocitacov.sk",
+                  sub: "Odpovieme do 24 hodín",
+                  href: "mailto:tn@opravypocitacov.sk",
+                },
+              ].map((contact) => (
+                <div
+                  key={contact.label}
+                  className="group flex items-start gap-4 rounded-xl border border-border bg-card p-5 backdrop-blur-sm transition-all duration-300 hover:border-primary/20"
                 >
-                  <Phone className="h-4 w-4" />
-                  Zavolajte nám
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </Button>
-              </a>
-            </MagneticWrap>
-          </div>
-        </AnimateIn>
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-primary/15 bg-primary/8 text-primary transition-colors duration-300 group-hover:bg-primary/15">
+                    <contact.icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                      {contact.label}
+                    </p>
+                    <a
+                      href={contact.href}
+                      className="mt-1 block text-base font-semibold text-primary transition-colors hover:text-primary/80"
+                      target={contact.href.startsWith("http") ? "_blank" : undefined}
+                      rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    >
+                      {contact.value}
+                    </a>
+                    <p className="mt-0.5 text-[12px] text-muted-foreground">
+                      {contact.sub}
+                    </p>
+                  </div>
+                </div>
+              ))}
+
+              {/* Company details */}
+              <div className="rounded-xl border border-border bg-card p-5 backdrop-blur-sm">
+                <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+                  Firemné údaje
+                </p>
+                <div className="mt-3 space-y-1.5 text-[13px] text-muted-foreground">
+                  <p>
+                    <span className="text-foreground font-medium">A & R s.r.o.</span>
+                  </p>
+                  <p>IČO: 36 359 777</p>
+                  <p>Gen. Svobodu 1, 911 01 Trenčín</p>
+                </div>
+              </div>
+
+              <MagneticWrap className="inline-block">
+                <a href="tel:+421911996699">
+                  <Button
+                    size="lg"
+                    className="group h-12 gap-2 rounded-lg px-8 text-sm font-semibold shadow-[0_0_24px_oklch(0.72_0.14_220/0.2)] transition-all hover:shadow-[0_0_48px_oklch(0.72_0.14_220/0.35)]"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Zavolajte nám
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </Button>
+                </a>
+              </MagneticWrap>
+            </div>
+          </AnimateIn>
+
+          {/* Right: Google Maps embed */}
+          <AnimateIn variant="fade-up" delay={0.25}>
+            <div className="overflow-hidden rounded-xl border border-border">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2614.5!2d18.0425!3d48.8945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4714a5e5c5b5b5b5%3A0x0!2sGen.+Svobodu+1%2C+911+01+Tren%C4%8D%C3%ADn!5e0!3m2!1ssk!2ssk!4v1"
+                width="100%"
+                height="100%"
+                className="min-h-[420px] w-full border-0 grayscale-[0.3] invert-[0.92] hue-rotate-180 contrast-[1.1]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Mapa prevádzky AR COMP, Gen. Svobodu 1, Trenčín"
+              />
+            </div>
+          </AnimateIn>
+        </div>
       </div>
     </section>
   );
@@ -1153,6 +1135,20 @@ function Footer() {
 
 /* ─────────────────────────────── PAGE ─────────────────────────────── */
 
+function MobileEshopBubble() {
+  return (
+    <a
+      href="https://arcomp.techsaver.sk/?page="
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed bottom-5 right-5 z-50 flex h-14 items-center gap-2 rounded-full border border-primary/30 bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_20px_oklch(0.72_0.14_220/0.3)] transition-all hover:shadow-[0_0_30px_oklch(0.72_0.14_220/0.5)] active:scale-95 md:hidden"
+    >
+      E-shop
+      <ArrowUpRight className="h-4 w-4" />
+    </a>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -1169,6 +1165,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <MobileEshopBubble />
     </>
   );
 }

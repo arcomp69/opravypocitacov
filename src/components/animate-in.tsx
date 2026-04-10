@@ -412,7 +412,7 @@ export function GradientBorderCard({
   return (
     <div className={`gradient-border-wrap group relative ${className ?? ""}`}>
       <div className="absolute -inset-px rounded-xl bg-gradient-to-br from-primary/0 via-primary/0 to-primary/0 opacity-0 transition-opacity duration-500 group-hover:from-primary/30 group-hover:via-primary/10 group-hover:to-primary/30 group-hover:opacity-100" />
-      <div className="relative h-full rounded-xl border border-border/60 bg-card/50 backdrop-blur-sm transition-all duration-300 group-hover:border-transparent group-hover:bg-card/80">
+      <div className="relative h-full rounded-xl border border-border bg-card backdrop-blur-sm transition-all duration-300 group-hover:border-transparent group-hover:bg-card">
         {children}
       </div>
     </div>
