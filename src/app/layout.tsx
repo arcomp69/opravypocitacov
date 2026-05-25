@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Bricolage_Grotesque } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,11 +21,12 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "A & R s.r.o. | IT služby a správa počítačov Trenčín",
+  title: "A & R s.r.o. | IT služby a správa počítačov Trenčín a Nitra",
   description:
-    "Komplexné IT služby pre firmy v Trenčíne a okolí. Servisné zmluvy, IT outsourcing, licencie Microsoft 365, Acronis Cyber Protect Cloud, Kerio Control.",
+    "Komplexné IT služby pre firmy v Trenčíne, Nitre a okolí. Servisné zmluvy, IT outsourcing, licencie Microsoft 365, Acronis Cyber Protect Cloud, Kerio Control.",
   keywords: [
     "IT služby Trenčín",
+    "IT služby Nitra",
     "správa počítačov",
     "IT outsourcing",
     "servisné zmluvy",
@@ -34,9 +36,9 @@ export const metadata: Metadata = {
     "servis počítačov",
   ],
   openGraph: {
-    title: "A & R s.r.o. | IT služby a správa počítačov Trenčín",
+    title: "A & R s.r.o. | IT služby a správa počítačov Trenčín a Nitra",
     description:
-      "Komplexné IT služby pre firmy v Trenčíne a okolí. Servisné zmluvy, IT outsourcing, licencie Microsoft 365, Acronis Cyber Protect Cloud, Kerio Control.",
+      "Komplexné IT služby pre firmy v Trenčíne, Nitre a okolí. Servisné zmluvy, IT outsourcing, licencie Microsoft 365, Acronis Cyber Protect Cloud, Kerio Control.",
     url: "https://opravypocitacov.sk",
     siteName: "opravypocitacov.sk",
     locale: "sk_SK",
@@ -56,6 +58,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
+        <Analytics />
       </body>
     </html>
   );

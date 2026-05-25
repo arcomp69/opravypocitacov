@@ -27,6 +27,7 @@ import {
   Handshake,
   Users,
   Clock,
+  ShoppingCart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -38,7 +39,6 @@ import {
   TiltCard,
   MagneticWrap,
   ScrollProgress,
-  CursorGlow,
   GradientBorderCard,
 } from "@/components/animate-in";
 import Image from "next/image";
@@ -70,6 +70,7 @@ function Header() {
             ["Tlačiarne", "#tlaciarne"],
             ["O nás", "#o-nas"],
             ["Kontakt", "#kontakt"],
+            ["Podpora", "/podpora"],
           ].map(([label, href]) => (
             <Link
               key={href}
@@ -127,6 +128,7 @@ function MobileNav() {
             ["Tlačiarne", "#tlaciarne"],
             ["O nás", "#o-nas"],
             ["Kontakt", "#kontakt"],
+            ["Podpora", "/podpora"],
           ].map(([label, href]) => (
             <label key={href} htmlFor="mobile-menu">
               <Link
@@ -163,30 +165,26 @@ function Hero() {
     <section className="relative min-h-[100dvh] overflow-hidden pt-16">
       {/* SVG circuit lines background with pulse animation */}
       <div className="absolute inset-0">
-        {/* Base lines layer */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/hero-traces.svg"
+        <Image
+          src="/hero-traces-hd.png"
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-right"
+          fill
+          className="object-cover object-right"
+          priority
         />
-        {/* Animated glow pulse — expanding radial mask from chip core */}
         <HeroSvgPulse />
-        {/* Static radial glow at chip core */}
         <div
           className="absolute inset-0"
           style={{
             background: "radial-gradient(ellipse 20% 25% at 68% 33%, oklch(0.72 0.17 55 / 0.15), transparent 70%)",
           }}
         />
-        {/* Left fade for text readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
       </div>
 
       <div className="noise absolute inset-0" />
 
       {/* Cursor-following glow */}
-      <CursorGlow className="pointer-events-none fixed z-30 hidden h-[500px] w-[500px] rounded-full bg-primary/[0.03] blur-[100px] lg:block" />
 
       <div className="relative mx-auto flex min-h-[calc(100dvh-4rem)] max-w-7xl items-center px-5 sm:px-8">
         <div className="w-full py-20 lg:py-0">
@@ -208,10 +206,8 @@ function Hero() {
 
             <AnimateIn variant="fade-up" delay={0.5}>
               <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
-                Jeden kontaktný bod pre celú vašu IT infraštruktúru — od
-                serverov a sietí cez licencie Microsoft 365 až po zálohovanie
-                a bezpečnosť. Servisné zmluvy šité na mieru presne podľa
-                vašich potrieb.
+                Kompletná IT správa pre vašu firmu. Hardvér, softvér,
+                bezpečnosť a podpora — všetko na jednom mieste.
               </p>
             </AnimateIn>
 
@@ -275,6 +271,12 @@ function Hero() {
 
 const services = [
   {
+    icon: ShoppingCart,
+    title: "Predaj IT techniky a licencií",
+    description:
+      "Počítače, notebooky, servery, sieťové prvky a príslušenstvo. Softvérové licencie Microsoft 365, ESET, Acronis a ďalšie — všetko na jednom mieste.",
+  },
+  {
     icon: Headset,
     title: "IT outsourcing",
     description:
@@ -290,7 +292,7 @@ const services = [
     icon: Server,
     title: "Správa serverov",
     description:
-      "Inštalácia, konfigurácia a údržba serverov Dell. Zálohovanie, virtualizácia, disaster recovery.",
+      "Inštalácia, konfigurácia a údržba serverov. Zálohovanie, virtualizácia, disaster recovery.",
   },
   {
     icon: Lock,
@@ -305,22 +307,16 @@ const services = [
       "Inštalácia, aktualizácie, antivírus a údržba firemných počítačov a notebookov.",
   },
   {
-    icon: Globe,
-    title: "Webhosting a domény",
-    description:
-      "Hosting webových stránok, registrácia a správa domén. Spoľahlivé riešenie pre vašu online prítomnosť.",
-  },
-  {
     icon: Camera,
     title: "Správa kamerových systémov",
     description:
-      "Správa a údržba existujúcich CCTV a IP kamerových systémov. Vzdialen prístup k záznamom a monitoring.",
+      "Správa a údržba CCTV a IP kamerových systémov. Vzdialený prístup k záznamom a monitoring.",
   },
   {
     icon: Mail,
     title: "E-mailové riešenia",
     description:
-      "Nasadenie a správa e-mailových systémov vrátane migrácie na Microsoft 365 Exchange Online.",
+      "Nasadenie a správa e-mailových systémov, webhosting, domény a migrácia na Microsoft 365 Exchange Online.",
   },
   {
     icon: Shield,
@@ -432,12 +428,12 @@ const solutions = [
     accentBg: "oklch(0.6 0.18 145 / 0.08)",
     accentBorder: "oklch(0.6 0.18 145 / 0.2)",
     description:
-      "Predaj licencií ESET pre firemných zákazníkov. Spoľahlivá ochrana koncových zariadení, serverov a e-mailov pred vírusmi, ransomvérom a online hrozbami.",
+      "Predaj licencií ESET pre firmy aj koncových zákazníkov. Spoľahlivá ochrana koncových zariadení, serverov a e-mailov pred vírusmi, ransomvérom a online hrozbami.",
     features: [
       "ESET Endpoint Security",
       "Ochrana serverov",
       "Antispam a e-mail filter",
-      "Licencie pre firmy",
+      "Licencie pre firmy aj koncových zákazníkov",
       "Centrálna správa ESET PROTECT",
       "Pravidelné aktualizácie",
     ],
@@ -788,12 +784,12 @@ function Printers() {
                       kompletného servisu a spotrebného materiálu.
                     </p>
 
-                    <Link href="#kontakt">
+                    <a href="#kontakt">
                       <Button className="mt-6 w-full gap-1.5 shadow-[0_0_20px_oklch(0.72_0.14_220/0.15)]">
                         Nezáväzná ponuka
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </Button>
-                    </Link>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -842,7 +838,7 @@ function WhyUs() {
               icon: Clock,
               title: "Dlhoročné skúsenosti",
               description:
-                "Na trhu pôsobíme od roku 2005. Za ten čas sme vyriešili tisíce incidentov a pomohli desiatkam firiem v Trenčíne a okolí.",
+                "Na trhu pôsobíme od roku 2005. Za ten čas sme vyriešili tisíce incidentov a pomohli desiatkam firiem v Trenčíne, Nitre a okolí.",
             },
             {
               icon: Users,
@@ -914,7 +910,7 @@ function About() {
             </h2>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground">
               AR COMP je značka spoločnosti A&nbsp;&&nbsp;R s.r.o. so sídlom v
-              Trenčíne. Špecializujeme sa na komplexnú správu IT
+              Trenčíne. Pôsobíme v Trenčíne, Nitre a okolí. Špecializujeme sa na komplexnú správu IT
               infraštruktúry — od živnostníkov cez kancelárie až po
               firmy s rozsiahlejšou IT infraštruktúrou. Náš prístup je
               jednoduchý: poznáme vašu infraštruktúru osobne a staráme
@@ -973,10 +969,6 @@ function Contact() {
               Spojte sa
               <span className="text-primary"> s nami</span>
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              Radi vám pripravíme nezáväznú ponuku IT služieb presne podľa
-              vašich potrieb.
-            </p>
           </div>
         </AnimateIn>
 
@@ -986,25 +978,25 @@ function Contact() {
             <div className="space-y-6">
               {[
                 {
+                  icon: Mail,
+                  label: "E-mail",
+                  value: "info@arcomp.sk",
+                  sub: "",
+                  href: "mailto:info@arcomp.sk",
+                },
+                {
+                  icon: Phone,
+                  label: "Telefón prevádzky",
+                  value: "+421 949 000 969",
+                  sub: "",
+                  href: "tel:+421949000969",
+                },
+                {
                   icon: MapPin,
                   label: "Adresa prevádzky",
                   value: "Gen. Svobodu 1, OC Južanka",
                   sub: "Predajňa AR COMP, Trenčín",
                   href: "https://maps.google.com/?q=Gen.+Svobodu+1,+Trenčín,+OC+Južanka",
-                },
-                {
-                  icon: Phone,
-                  label: "Telefón",
-                  value: "+421 911 996 699",
-                  sub: "Po – Pi: 8:00 – 17:00",
-                  href: "tel:+421911996699",
-                },
-                {
-                  icon: Mail,
-                  label: "E-mail",
-                  value: "tn@opravypocitacov.sk",
-                  sub: "Odpovieme do 24 hodín",
-                  href: "mailto:tn@opravypocitacov.sk",
                 },
               ].map((contact) => (
                 <div
@@ -1042,19 +1034,19 @@ function Contact() {
                   <p>
                     <span className="text-foreground font-medium">A & R s.r.o.</span>
                   </p>
+                  <p>Liptovská 2719/3, 911 08 Trenčín</p>
                   <p>IČO: 36 359 777</p>
-                  <p>Gen. Svobodu 1, 911 01 Trenčín</p>
                 </div>
               </div>
 
               <MagneticWrap className="inline-block">
-                <a href="tel:+421911996699">
+                <a href="mailto:info@arcomp.sk">
                   <Button
                     size="lg"
                     className="group h-12 gap-2 rounded-lg px-8 text-sm font-semibold shadow-[0_0_24px_oklch(0.72_0.14_220/0.2)] transition-all hover:shadow-[0_0_48px_oklch(0.72_0.14_220/0.35)]"
                   >
-                    <Phone className="h-4 w-4" />
-                    Zavolajte nám
+                    <Mail className="h-4 w-4" />
+                    Napíšte nám
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Button>
                 </a>
@@ -1097,35 +1089,37 @@ function Footer() {
               height={33}
               className="h-6 w-auto brightness-0 invert opacity-60"
             />
-            <span className="hidden h-4 w-px bg-border sm:block" />
-            <span className="font-mono text-[11px] text-muted-foreground">
-              IČO: 36 359 777
-            </span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] text-muted-foreground">
-            <span>Po – Pi: 8:00 – 17:00</span>
-            <span className="hidden h-3 w-px bg-border sm:block" />
             <a
-              href="tel:+421911996699"
+              href="tel:+421949000969"
               className="transition-colors hover:text-foreground"
             >
-              +421 911 996 699
+              +421 949 000 969
             </a>
             <span className="hidden h-3 w-px bg-border sm:block" />
             <a
-              href="mailto:tn@opravypocitacov.sk"
+              href="mailto:info@arcomp.sk"
               className="transition-colors hover:text-foreground"
             >
-              tn@opravypocitacov.sk
+              info@arcomp.sk
             </a>
+            <span className="hidden h-3 w-px bg-border sm:block" />
+            <Link
+              href="/podpora"
+              className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+            >
+              <Headset className="h-3 w-3" />
+              Vzdialená podpora
+            </Link>
           </div>
         </div>
 
         <Separator className="my-6 opacity-50" />
 
         <p className="text-center font-mono text-[11px] text-muted-foreground/60">
-          &copy; {new Date().getFullYear()} A &amp; R s.r.o. Všetky práva
+          &copy; {new Date().getFullYear()}{" "}A &amp; R s.r.o. Všetky práva
           vyhradené.
         </p>
       </div>
