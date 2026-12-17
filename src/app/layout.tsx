@@ -1,29 +1,27 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Bricolage_Grotesque } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Wix_Madefor_Display, Wix_Madefor_Text } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const wixDisplay = Wix_Madefor_Display({
+  variable: "--font-wix-display",
   subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const wixText = Wix_Madefor_Text({
+  variable: "--font-wix-text",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
-});
+const description =
+  "IT služby pre firmy v Trenčíne, Nitre a okolí od roku 2005. Servisné zmluvy, IT outsourcing, servery, siete, licencie Microsoft 365, ESET, Acronis a prenájom tlačiarní EPSON a Konica Minolta.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.arcomp.sk"),
   title: "A & R s.r.o. | IT služby a správa počítačov Trenčín a Nitra",
-  description:
-    "Komplexné IT služby pre firmy v Trenčíne, Nitre a okolí. Servisné zmluvy, IT outsourcing, licencie Microsoft 365, Acronis Cyber Protect Cloud, Kerio Control.",
+  description,
   keywords: [
     "IT služby Trenčín",
     "IT služby Nitra",
@@ -32,18 +30,23 @@ export const metadata: Metadata = {
     "servisné zmluvy",
     "Microsoft 365",
     "Acronis",
+    "ESET",
     "Kerio Control",
+    "prenájom tlačiarní",
     "servis počítačov",
   ],
   openGraph: {
     title: "A & R s.r.o. | IT služby a správa počítačov Trenčín a Nitra",
-    description:
-      "Komplexné IT služby pre firmy v Trenčíne, Nitre a okolí. Servisné zmluvy, IT outsourcing, licencie Microsoft 365, Acronis Cyber Protect Cloud, Kerio Control.",
-    url: "https://opravypocitacov.sk",
-    siteName: "opravypocitacov.sk",
+    description,
+    url: "/",
+    siteName: "AR COMP",
     locale: "sk_SK",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -52,11 +55,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="sk"
-      className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased scroll-smooth`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+    <html lang="sk" data-scroll-behavior="smooth" className={`${wixDisplay.variable} ${wixText.variable} h-full`}>
+      <body className="flex min-h-full flex-col bg-white text-ink">
         {children}
         <Analytics />
       </body>
