@@ -16,7 +16,7 @@ interface Reason {
 }
 
 const FACTS: readonly Fact[] = [
-  { value: "2005", label: <>rok, odkedy sa staráme o&nbsp;firemné IT</> },
+  { value: "2006", label: <>rok, odkedy sa staráme o&nbsp;firemné IT</> },
   { value: "9", label: <>oblastí služieb od jedného dodávateľa</> },
   { value: "2", label: <>mestá s&nbsp;okolím: Trenčín a&nbsp;Nitra</> },
 ];
@@ -48,7 +48,7 @@ const REASONS: readonly Reason[] = [
   },
   {
     title: "Dlhoročné skúsenosti",
-    lead: <>Na trhu pôsobíme od roku 2005.</>,
+    lead: <>Na trhu pôsobíme od roku 2006.</>,
     more: <> Staráme sa o&nbsp;firmy v&nbsp;Trenčíne, Nitre a&nbsp;okolí.</>,
     icon: (
       <>
@@ -65,7 +65,7 @@ const REASONS: readonly Reason[] = [
   },
   {
     title: "Certifikovaní partneri",
-    lead: <>Microsoft, Acronis a&nbsp;ESET Partner, predajca EPSON a&nbsp;Konica Minolta.</>,
+    lead: <>Microsoft, Sophos, Acronis a&nbsp;ESET Partner, predajca EPSON a&nbsp;Konica Minolta.</>,
     more: <> Pracujeme s&nbsp;overenými riešeniami.</>,
     icon: (
       <>

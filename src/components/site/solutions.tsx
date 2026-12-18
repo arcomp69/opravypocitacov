@@ -1,5 +1,9 @@
 import { CheckIcon } from "./ui";
-import { AcronisMock, EsetMock, KerioMock, Microsoft365Mock } from "./solutions-mocks";
+import { AcronisMock } from "./mocks/acronis-mock";
+import { EsetMock } from "./mocks/eset-mock";
+import { KerioMock } from "./mocks/kerio-mock";
+import { Microsoft365Mock } from "./mocks/m365-mock";
+import { SophosMock } from "./mocks/sophos-mock";
 
 interface SolutionCopy {
   category: string;
@@ -23,6 +27,21 @@ const MICROSOFT: SolutionCopy = {
     "Migrácia z\u00a0existujúcich riešení",
   ],
   accentClass: "text-steel",
+};
+
+const SOPHOS: SolutionCopy = {
+  category: "Kybernetická bezpečnosť",
+  title: "Sophos",
+  text: "Firewall, ochrana počítačov a\u00a0serverov, Wi-Fi aj switche od jedného výrobcu, spravované z\u00a0jednej konzoly Sophos Central. Ako Sophos Partner dodáme zariadenia aj licencie, nasadíme ich a\u00a0staráme sa o\u00a0ich správu.",
+  features: [
+    "Sophos Firewall novej generácie",
+    "Sophos Endpoint pre počítače a\u00a0servery",
+    "Sophos MDR: dohľad odborníkov 24/7",
+    "Wi-Fi prístupové body",
+    "Sieťové switche",
+    "VPN pre pobočky a\u00a0prácu z\u00a0domu",
+  ],
+  accentClass: "text-[#0B5CAD]",
 };
 
 const ESET: SolutionCopy = {
@@ -104,10 +123,10 @@ function SolutionText({ copy, layout }: SolutionTextProps) {
 }
 
 const CARD = "min-w-0 rounded-3xl bg-white p-2.5 shadow-card";
-const CARD_WIDE = `${CARD} flex flex-[7_1_600px]`;
-const CARD_STACKED = `${CARD} flex flex-[5_1_420px] flex-col`;
+const CARD_WIDE = `${CARD} flex flex-[1_1_100%]`;
+const CARD_STACKED = `${CARD} flex flex-[1_1_440px] flex-col`;
 
-/** "Riešenia": the four software products we deploy and manage. */
+/** "Riešenia": the five products we deploy and manage; Sophos is placed ahead of Kerio. */
 export function Solutions() {
   return (
     <section id="riesenia" aria-labelledby="riesenia-heading" className="bg-surface">
@@ -131,6 +150,11 @@ export function Solutions() {
             <Microsoft365Mock />
           </article>
 
+          <article className={`${CARD_WIDE} flex-wrap-reverse`}>
+            <SophosMock />
+            <SolutionText copy={SOPHOS} layout="wide" />
+          </article>
+
           <article className={CARD_STACKED}>
             <EsetMock />
             <SolutionText copy={ESET} layout="stacked" />
@@ -141,9 +165,9 @@ export function Solutions() {
             <SolutionText copy={ACRONIS} layout="stacked" />
           </article>
 
-          <article className={`${CARD_WIDE} flex-wrap-reverse`}>
-            <KerioMock />
+          <article className={`${CARD_WIDE} flex-wrap`}>
             <SolutionText copy={KERIO} layout="wide" />
+            <KerioMock />
           </article>
         </div>
       </div>

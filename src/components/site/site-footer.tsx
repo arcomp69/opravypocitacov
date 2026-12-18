@@ -38,6 +38,7 @@ const COLUMNS: readonly FooterColumn[] = [
     title: "Softvér a\u00a0bezpečnosť",
     links: [
       { label: "Microsoft 365", href: "#riesenia" },
+      { label: "Sophos", href: "#riesenia" },
       { label: "ESET", href: "#riesenia" },
       { label: "Acronis Cyber Protect Cloud", href: "#riesenia" },
       { label: "Kerio Control", href: "#riesenia" },
@@ -124,7 +125,7 @@ export function SiteFooter({ anchorBase = "" }: SiteFooterProps) {
               className="block aspect-[778/263] h-[42px] w-auto"
             />
             <p className="max-w-[330px] text-[17px] leading-[1.45] text-[#D3DDD7]">
-              IT služby pre firmy v&nbsp;Trenčíne, Nitre a&nbsp;okolí od roku 2005.
+              IT služby pre firmy v&nbsp;Trenčíne, Nitre a&nbsp;okolí od roku 2006.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -150,7 +151,9 @@ export function SiteFooter({ anchorBase = "" }: SiteFooterProps) {
             <p className="mt-[11px] leading-[1.6]">
               {CONTACT.shopStreet}
               <br />
-              {CONTACT.shopCity}
+              {CONTACT.shopPostalCode} {CONTACT.shopCity}
+              <br />
+              {CONTACT.shopHours}
             </p>
             <a
               href={CONTACT.mapsHref}
@@ -164,7 +167,7 @@ export function SiteFooter({ anchorBase = "" }: SiteFooterProps) {
           </div>
         </div>
         <p className="mt-[clamp(28px,3vw,40px)] border-t border-white/[0.14] pt-[22px] text-[#9FB0A7]">
-          © 2026 A&nbsp;&amp;&nbsp;R s.r.o., {CONTACT.companyAddress}, IČO: {CONTACT.ico}. Všetky práva
+          © {new Date().getFullYear()} A&nbsp;&amp;&nbsp;R s.r.o., {CONTACT.companyAddress}, IČO: {CONTACT.ico}. Všetky práva
           vyhradené.
         </p>
       </div>

@@ -10,6 +10,7 @@ import { WhyUs } from "@/components/site/why-us";
 import { About } from "@/components/site/about";
 import { Contact } from "@/components/site/contact";
 import { SiteFooter } from "@/components/site/site-footer";
+import { StructuredData } from "@/components/site/structured-data";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <SiteHeader />
       <main id="obsah" tabIndex={-1} className="flex-1 outline-none">
         <Hero />

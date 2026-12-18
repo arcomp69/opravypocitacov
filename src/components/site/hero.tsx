@@ -69,12 +69,15 @@ export function Hero() {
             id="hero-title"
             className="max-w-[780px] flex-[1.2_1_440px] text-[clamp(40px,5.2vw,72px)] leading-[1.04] tracking-[-0.03em]"
           >
+            <span className="mb-[clamp(10px,1.2vw,16px)] block font-sans text-[clamp(15px,1.2vw,17px)] font-semibold leading-snug tracking-normal text-brand">
+              IT služby pre firmy v&nbsp;Trenčíne a&nbsp;Nitre
+            </span>
             Chceme byť vaše IT&nbsp;oddelenie
           </h1>
           <div className="max-w-[540px] flex-[1_1_380px] pb-2">
             <p className="m-0 text-[clamp(17px,1.4vw,20px)] leading-normal text-pretty text-text">
               Komplexná správa IT infraštruktúry pre firmy v&nbsp;Trenčíne, Nitre a&nbsp;okolí.
-              Hardvér, softvér, bezpečnosť a&nbsp;podpora od jedného partnera už od roku&nbsp;2005.
+              Hardvér, softvér, bezpečnosť a&nbsp;podpora od jedného partnera už od roku&nbsp;2006.
             </p>
             <div className="mt-[26px] flex flex-wrap gap-3">
               <ButtonLink
@@ -99,11 +102,10 @@ export function Hero() {
 
         <div className="mt-[clamp(36px,5vw,72px)] grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-6">
           {TILES.map((tile) => (
-            <a
+            <div
               key={tile.href}
-              href={tile.href}
               className={cn(
-                "flex flex-col overflow-hidden rounded-3xl no-underline shadow-raised hover:shadow-hover",
+                "relative flex flex-col overflow-hidden rounded-3xl shadow-raised hover:shadow-hover has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-brand",
                 tile.tileClassName,
               )}
             >
@@ -112,7 +114,13 @@ export function Hero() {
               </div>
               <div className="flex flex-col items-start gap-2.5 px-[30px] pt-[26px] pb-8">
                 <h2 className="text-[clamp(24px,2.1vw,30px)] leading-[1.18] tracking-[-0.015em]">
-                  {tile.title}
+                  {/* Only the title is the link; its ::after covers the whole tile. */}
+                  <a
+                    href={tile.href}
+                    className="text-inherit no-underline hover:text-inherit focus-visible:outline-none after:absolute after:inset-0 after:content-['']"
+                  >
+                    {tile.title}
+                  </a>
                 </h2>
                 <p className={cn("m-0 text-[17px] leading-normal", tile.textClassName)}>
                   {tile.text}
@@ -126,7 +134,7 @@ export function Hero() {
                   {tile.cta}
                 </span>
               </div>
-            </a>
+            </div>
           ))}
         </div>
       </div>

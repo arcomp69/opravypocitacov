@@ -1,5 +1,5 @@
-import { ButtonLink, CONTACT, NewTabHint } from "./ui";
-import { ServiceIcon, ServicesVan, type ServiceIconName } from "./illustrations/services-icons";
+import { CONTACT, NewTabHint } from "./ui";
+import { ServiceIcon, type ServiceIconName } from "./illustrations/services-icons";
 
 interface ServiceItem {
   icon: ServiceIconName;
@@ -38,7 +38,7 @@ const CATEGORIES: readonly ServiceCategory[] = [
       {
         icon: "cart",
         title: "Predaj IT techniky a\u00a0licencií",
-        text: "Počítače, notebooky, servery, sieťové prvky a\u00a0príslušenstvo. Licencie Microsoft 365, ESET a\u00a0Acronis.",
+        text: "Počítače, notebooky, servery, sieťové prvky a\u00a0príslušenstvo. Licencie Microsoft 365, Sophos, ESET a\u00a0Acronis.",
         href: CONTACT.eshopHref,
         external: true,
       },
@@ -96,30 +96,41 @@ const CATEGORIES: readonly ServiceCategory[] = [
   },
 ];
 
+/** Link whose hit area and focus ring are the whole row (the row is `relative`). */
+const STRETCHED_LINK =
+  "text-ink no-underline hover:text-ink focus-visible:outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-3 focus-visible:after:outline-brand";
+
 interface ServiceRowProps {
   item: ServiceItem;
 }
 
+/**
+ * One service. Only the title is a link, so the description stays ordinary text
+ * for search engines and reader modes; the link's ::after covers the whole row,
+ * which keeps the row clickable and gives it the focus ring.
+ */
 function ServiceRow({ item }: ServiceRowProps) {
   return (
-    <a
-      href={item.href}
-      {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="flex gap-4 rounded-2xl px-[18px] py-4 text-ink no-underline transition-[background-color,color,border-color] hover:bg-nav-hover hover:text-ink"
-    >
+    <div className="relative flex gap-4 rounded-2xl px-[18px] py-4 transition-[background-color,color,border-color] hover:bg-nav-hover">
       <ServiceIcon name={item.icon} className="mt-0.5 flex-none" />
-      <span>
-        <span className="block text-[17px] font-semibold">
-          {item.title}
-          {item.external ? <NewTabHint /> : null}
-        </span>
-        <span className="mt-[3px] block text-[15px] leading-[1.5] text-text-muted">{item.text}</span>
-      </span>
-    </a>
+      <div>
+        <h4 className="text-[17px] font-semibold">
+          <a
+            href={item.href}
+            {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className={STRETCHED_LINK}
+          >
+            {item.title}
+            {item.external ? <NewTabHint /> : null}
+          </a>
+        </h4>
+        <p className="mt-[3px] text-[15px] leading-[1.5] text-text-muted">{item.text}</p>
+      </div>
+    </div>
   );
 }
 
-/** "Služby": nine services in three tinted category panels plus the on-site banner. */
+/** "Služby": nine services in three tinted category panels. */
 export function Services() {
   return (
     <section id="sluzby" aria-labelledby="sluzby-heading" className="bg-white">
@@ -149,16 +160,6 @@ export function Services() {
               ))}
             </div>
           ))}
-        </div>
-
-        <div className="mt-6 flex flex-wrap items-center gap-x-[clamp(20px,3vw,36px)] gap-y-[18px] rounded-3xl bg-[#E6F4EB] px-[clamp(22px,3vw,40px)] py-[22px]">
-          <ServicesVan className="flex-none" />
-          <p className="m-0 flex-[1_1_380px] font-display text-[clamp(20px,1.8vw,24px)] leading-[1.3] font-semibold tracking-[-0.012em] text-balance">
-            Netrápte sa prenášaním zariadení. Ak je to možné, zásah vykonáme priamo u{"\u00a0"}vás.
-          </p>
-          <ButtonLink href="#kontakt" variant="primary" size="lg">
-            Dohodnúť servisnú zmluvu
-          </ButtonLink>
         </div>
       </div>
     </section>

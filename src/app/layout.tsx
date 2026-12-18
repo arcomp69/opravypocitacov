@@ -15,31 +15,21 @@ const wixText = Wix_Madefor_Text({
   display: "swap",
 });
 
+const SITE_NAME = "AR COMP";
+const title = "IT služby pre firmy – Trenčín, Nitra | AR COMP";
 const description =
-  "IT služby pre firmy v Trenčíne, Nitre a okolí od roku 2005. Servisné zmluvy, IT outsourcing, servery, siete, licencie Microsoft 365, ESET, Acronis a prenájom tlačiarní EPSON a Konica Minolta.";
+  "IT služby pre firmy v Trenčíne, Nitre a okolí od roku 2006: servisné zmluvy, správa PC a sietí, servery, Microsoft 365 a prenájom tlačiarní od 45 €.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.arcomp.sk"),
-  title: "A & R s.r.o. | IT služby a správa počítačov Trenčín a Nitra",
+  // Child routes export a short title ("Vzdialená podpora"); the template adds the brand.
+  title: { default: title, template: `%s | ${SITE_NAME}` },
   description,
-  keywords: [
-    "IT služby Trenčín",
-    "IT služby Nitra",
-    "správa počítačov",
-    "IT outsourcing",
-    "servisné zmluvy",
-    "Microsoft 365",
-    "Acronis",
-    "ESET",
-    "Kerio Control",
-    "prenájom tlačiarní",
-    "servis počítačov",
-  ],
   openGraph: {
-    title: "A & R s.r.o. | IT služby a správa počítačov Trenčín a Nitra",
+    title,
     description,
     url: "/",
-    siteName: "AR COMP",
+    siteName: SITE_NAME,
     locale: "sk_SK",
     type: "website",
   },

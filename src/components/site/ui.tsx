@@ -177,8 +177,12 @@ export const CONTACT = {
   emailHref: "mailto:info@arcomp.sk",
   shopAddress: "Gen. Svobodu 1, OC Južanka, Trenčín",
   shopStreet: "Gen. Svobodu 1, OC Južanka",
+  shopPostalCode: "911 08",
   shopCity: "Trenčín",
-  mapsHref: "https://maps.google.com/?q=Gen.+Svobodu+1,+Tren%C4%8D%C3%ADn,+OC+Ju%C5%BEanka",
+  /** Opening hours of the shop, confirmed by the owner (same as the Google Business Profile). */
+  shopHours: "Po\u00a0–\u00a0Pi 9:00\u00a0–\u00a018:00",
+  /** Opens the shop's Google Business Profile (reviews, hours, route), not a text search. */
+  mapsHref: "https://maps.google.com/?cid=12281393249735010955",
   company: "A & R s.r.o.",
   companyAddress: "Liptovská 2719/3, 911 08 Trenčín",
   ico: "36 359 777",

@@ -16,7 +16,7 @@ export function About() {
               id="o-nas-nadpis"
               className="text-[clamp(30px,3.4vw,44px)] leading-[1.1] tracking-[-0.024em]"
             >
-              Váš IT partner od roku 2005
+              Váš IT partner od roku 2006
             </h2>
             <p className="mt-[18px] text-text-muted">
               AR COMP je značka spoločnosti A&nbsp;&amp;&nbsp;R s.r.o. so sídlom v&nbsp;Trenčíne.

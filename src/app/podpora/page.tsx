@@ -5,10 +5,23 @@ import { SiteHeader } from "@/components/site/site-header";
 import { ButtonLink, HeadsetIcon, HOVER_UNDERLINE } from "@/components/site/ui";
 import { ConnectBox } from "./connect-box";
 
+const description = "Pripojte sa k technikovi AR COMP pre vzdialenú podporu.";
+
 export const metadata: Metadata = {
-  title: "Vzdialená podpora | AR COMP",
-  description: "Pripojte sa k technikovi AR COMP pre vzdialenú podporu.",
+  title: "Vzdialená podpora",
+  description,
   robots: { index: false, follow: false },
+  // openGraph is not merged with the layout's, so every field is repeated here.
+  openGraph: {
+    title: "Vzdialená podpora | AR COMP",
+    description,
+    url: "/podpora",
+    // The root opengraph-image file is not inherited once openGraph is overridden.
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "AR COMP" }],
+    siteName: "AR COMP",
+    locale: "sk_SK",
+    type: "website",
+  },
 };
 
 const ISL_CLIENT_DOWNLOAD_URL =

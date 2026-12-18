@@ -111,6 +111,7 @@ const LINKS: readonly QuickLink[] = [
 
 const PARTNERS: readonly string[] = [
   "Microsoft",
+  "Sophos",
   "Acronis",
   "ESET",
   "EPSON",

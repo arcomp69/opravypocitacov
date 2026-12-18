@@ -109,7 +109,7 @@ export function Printers() {
                 <p className="mt-1 font-display text-[clamp(68px,7vw,92px)] leading-none font-semibold tracking-[-0.04em] text-brand">
                   45&nbsp;€
                 </p>
-                <p className="mt-2 text-[17px] text-pretty text-text-muted">mesačne za zariadenie</p>
+                <p className="mt-2 text-[17px] text-pretty text-text-muted">mesačne za zariadenie, bez&nbsp;DPH</p>
                 <div className="my-[22px] h-px bg-line" />
                 <ul className="m-0 grid list-none gap-[11px] p-0 text-[17px]">
                   {RENTAL_INCLUDES.map((item) => (

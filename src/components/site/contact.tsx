@@ -81,7 +81,9 @@ function AddressCard() {
         <p className="mt-2 text-[#34413B]">
           {CONTACT.shopStreet}
           <br />
-          {CONTACT.shopCity}
+          {CONTACT.shopPostalCode} {CONTACT.shopCity}
+          <br />
+          Otvorené {CONTACT.shopHours}
         </p>
         <a
           href={CONTACT.mapsHref}
