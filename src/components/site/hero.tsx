@@ -67,17 +67,17 @@ export function Hero() {
         <div className="flex flex-wrap items-end justify-between gap-x-[clamp(32px,6vw,96px)] gap-y-5">
           <h1
             id="hero-title"
-            className="max-w-[780px] flex-[1.2_1_440px] text-[clamp(40px,5.2vw,72px)] leading-[1.04] tracking-[-0.03em]"
+            className="max-w-[780px] flex-[1.2_1_440px] text-[clamp(min(40px,10.4vw),5.2vw,72px)] leading-[1.04] tracking-[-0.03em]"
           >
             <span className="mb-[clamp(10px,1.2vw,16px)] block font-sans text-[clamp(15px,1.2vw,17px)] font-semibold leading-snug tracking-normal text-brand">
               IT služby pre firmy v&nbsp;Trenčíne a&nbsp;Nitre
             </span>
-            Chceme byť vaše IT&nbsp;oddelenie
+            Komplexná správa IT&nbsp;infraštruktúry
           </h1>
           <div className="max-w-[540px] flex-[1_1_380px] pb-2">
             <p className="m-0 text-[clamp(17px,1.4vw,20px)] leading-normal text-pretty text-text">
-              Komplexná správa IT infraštruktúry pre firmy v&nbsp;Trenčíne, Nitre a&nbsp;okolí.
-              Hardvér, softvér, bezpečnosť a&nbsp;podpora od jedného partnera už od roku&nbsp;2006.
+              Hardvér, softvér, bezpečnosť a&nbsp;podpora od jedného partnera. O&nbsp;firemné IT
+              v&nbsp;Trenčíne, Nitre a&nbsp;okolí sa staráme od roku&nbsp;2006.
             </p>
             <div className="mt-[26px] flex flex-wrap gap-3">
               <ButtonLink

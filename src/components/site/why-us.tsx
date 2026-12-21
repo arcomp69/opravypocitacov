@@ -16,9 +16,7 @@ interface Reason {
 }
 
 const FACTS: readonly Fact[] = [
-  { value: "2006", label: <>rok, odkedy sa staráme o&nbsp;firemné IT</> },
-  { value: "9", label: <>oblastí služieb od jedného dodávateľa</> },
-  { value: "2", label: <>mestá s&nbsp;okolím: Trenčín a&nbsp;Nitra</> },
+  { value: "20+", label: <>rokov na trhu, od&nbsp;roku&nbsp;2006</> },
 ];
 
 const REASONS: readonly Reason[] = [
@@ -105,7 +103,7 @@ export function WhyUs() {
                   index < FACTS.length - 1 ? "border-b border-line" : ""
                 }`}
               >
-                <span className="w-28 flex-none font-display text-[44px] font-semibold leading-none tracking-[-0.03em] text-brand">
+                <span className="min-w-20 flex-none font-display text-[44px] font-semibold leading-none tracking-[-0.03em] text-brand">
                   {fact.value}
                 </span>
                 <span className="text-[15px] text-[#34413B]">{fact.label}</span>

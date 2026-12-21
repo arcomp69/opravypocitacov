@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 import {
   CONTACT,
   ExternalArrowIcon,
-  HeadsetIcon,
   HOVER_UNDERLINE,
   NewTabHint,
   PhoneIcon,
@@ -16,8 +15,6 @@ export interface SiteHeaderProps {
    * pass "/" on other routes so the links lead back to the homepage ("/#sluzby").
    */
   anchorBase?: "" | "/";
-  /** Shows the green remote-support notice bar above the header. */
-  showNotice?: boolean;
   /** Route of the current page ("/podpora"); marks the matching nav item. */
   current?: string;
 }
@@ -41,35 +38,8 @@ const NAV_ITEMS: readonly NavItem[] = [
 const navLinkClass =
   "rounded-lg px-3 py-[11px] text-ink no-underline transition-[background-color,color,border-color] hover:bg-nav-hover hover:text-ink aria-[current=page]:bg-nav-hover max-[900px]:focus-visible:-outline-offset-2";
 
-function NoticeBar() {
-  return (
-    <div className="bg-brand-deep text-[15px] text-white">
-      <div className="container-site flex flex-wrap items-center justify-center gap-x-3.5 gap-y-0 text-center max-[360px]:gap-x-2.5 max-[360px]:text-[14px]">
-        <HeadsetIcon className="max-[900px]:hidden" />
-        <span>
-          Vzdialená podpora cez ISL Light
-          <span className="max-[900px]:hidden">
-            . Technik sa pripojí k&nbsp;vášmu počítaču na diaľku.
-          </span>
-        </span>
-        <Link
-          href={CONTACT.supportHref}
-          aria-label="Spustiť vzdialenú podporu"
-          className={cn(
-            "inline-flex min-h-11 items-center font-semibold text-white underline decoration-1 underline-offset-[5px] hover:text-white focus-visible:outline-white",
-            HOVER_UNDERLINE,
-          )}
-        >
-          Spustiť
-          <span className="max-[900px]:hidden">&nbsp;vzdialenú podporu</span>
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-/** Notice bar plus the white site header with the main navigation. */
-export function SiteHeader({ anchorBase = "", showNotice = true, current }: SiteHeaderProps) {
+/** The white site header with the main navigation. */
+export function SiteHeader({ anchorBase = "", current }: SiteHeaderProps) {
   return (
     <>
       <a
@@ -78,7 +48,6 @@ export function SiteHeader({ anchorBase = "", showNotice = true, current }: Site
       >
         Preskočiť na obsah
       </a>
-      {showNotice ? <NoticeBar /> : null}
       <header className="border-b border-line bg-white">
         <div className="container-site flex flex-wrap items-center gap-x-7 gap-y-1 py-2.5 max-[360px]:gap-x-3">
           <Link href="/" aria-label="AR COMP, úvod" className="flex min-h-11 items-center">

@@ -30,7 +30,7 @@ const ISL_CLIENT_DOWNLOAD_URL =
 export default function SupportPage() {
   return (
     <>
-      <SiteHeader anchorBase="/" showNotice={false} current="/podpora" />
+      <SiteHeader anchorBase="/" current="/podpora" />
       <main
         id="obsah"
         tabIndex={-1}

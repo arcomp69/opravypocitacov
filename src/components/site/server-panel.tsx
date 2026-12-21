@@ -8,6 +8,8 @@ export interface ServerPanelProps {
   description: string;
   features: readonly string[];
   illustration: ReactNode;
+  /** Label of the main button. */
+  ctaLabel: string;
 }
 
 /** White check mark on a green disc, used in the dark detail panel. */
@@ -34,6 +36,7 @@ export function ServerPanel({
   description,
   features,
   illustration,
+  ctaLabel,
 }: ServerPanelProps) {
   return (
     <div className="mt-4 flex flex-wrap items-center gap-x-[clamp(32px,5vw,72px)] gap-y-8 rounded-3xl bg-[linear-gradient(150deg,#1B3528_0,#10201A_55%,#0C1813_100%)] p-[clamp(22px,4vw,56px)] text-white shadow-[0_2px_4px_rgba(16,28,23,0.06),0_22px_54px_rgba(16,28,23,0.18)]">
@@ -63,7 +66,7 @@ export function ServerPanel({
             size="lg"
             className="focus-visible:outline-brand-bright"
           >
-            Chcem ponuku na server
+            {ctaLabel}
           </ButtonLink>
           <a
             href="#kontakt"

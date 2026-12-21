@@ -1,12 +1,7 @@
 import { ContactMap } from "./illustrations/contact-map";
 import { ButtonLink, CONTACT, ExternalArrowIcon, HOVER_UNDERLINE, NewTabHint } from "./ui";
 
-const NBSP = "\u00a0";
-/** Phone number that never breaks across lines. */
-const PHONE_NOWRAP = CONTACT.phoneDisplay.replaceAll(" ", NBSP);
-
 const SUPPORT_STEPS: readonly string[] = [
-  `Zavolajte nám na ${PHONE_NOWRAP}`,
   "Technik vám nadiktuje kód relácie",
   "Kód zadáte na stránke podpory",
 ];

@@ -1,0 +1,245 @@
+/* ==========================================================================
+   1. LAYOUT  (intro band, two columns, frames, buttons)
+   ========================================================================== */
+.vx-root{flex:1 1 100%;min-width:0}
+.vx-intro{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px clamp(32px,5vw,72px)}
+.vx-intro-h{flex:0 1 auto;min-width:0}
+.vx-lead{flex:1 1 340px;max-width:580px}
+.vx-lay{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(22px,2.6vw,32px);margin-top:clamp(22px,3vw,36px)}
+.vx-main,.vx-side{min-width:0}
+.vx-main{container-type:inline-size;container-name:vxt}
+.vx-bezel{padding:6px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 34px 60px -28px rgba(0,0,0,.7)}
+.vx-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:22px}
+
+/* phones: frames take the full panel width */
+@media (max-width:520px){
+  .vx-panel{padding:22px 10px 14px}
+  .vx-intro,.vx-cta{padding-inline:10px}
+  .vx-bezel{padding:0;background:none;box-shadow:0 24px 40px -24px rgba(0,0,0,.7)}
+}
+
+/* desktop: table 60 %, screen 40 %; both columns end at the same height */
+@media (min-width:1260px){
+  .vx-lay{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
+  .vx-main,.vx-side{display:flex;flex-direction:column}
+  .vx-main .vx-bezel,.vx-side .vx-bezel{flex:1 1 auto;display:flex;flex-direction:column}
+  .vx-t,.vx-stage{flex:1 1 auto}
+  .vx-stage{display:flex;flex-direction:column}
+  .vx-side .vx-screen{--vx-h:42em;flex:1 1 auto;height:auto;min-height:var(--vx-h)}
+  .vx-cta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:20px}
+  .vx-cta a + a{justify-self:center}
+}
+
+/* ==========================================================================
+   2. PRICE TABLE  (real content; stacked rows by default, columns from 590px)
+   ========================================================================== */
+.vx-t{--vx-t-muted:#56655C;--vx-t-pad:18px;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#fff;color:var(--color-ink);font-size:15px;line-height:1.4;text-align:left}
+
+/* title row */
+.vx-t-bar{display:flex;align-items:center;gap:12px;padding:14px var(--vx-t-pad);border-bottom:1px solid var(--color-line)}
+.vx-t-bar svg{flex:none}
+.vx-t-title{margin:0;font-family:var(--font-display);font-size:clamp(19px,1.7vw,22px);font-weight:600;line-height:1.2;letter-spacing:-.015em;color:var(--color-ink)}
+
+/* plan rows */
+.vx-t-head{display:none}
+.vx-t-cols{padding-inline:var(--vx-t-pad)}
+.vx-t-row{position:relative;isolation:isolate;display:grid;grid-template-columns:22px minmax(0,1fr) auto;column-gap:12px;row-gap:4px;align-items:start;padding-block:15px;border-bottom:1px solid var(--color-line);cursor:pointer}
+.vx-t-in{position:absolute;left:var(--vx-t-pad);top:16px;width:22px;height:22px;margin:0;opacity:0;cursor:pointer}
+.vx-t-bg{position:absolute;inset:0;z-index:-1;transition:background-color .15s}
+.vx-t-row:hover .vx-t-bg{background:#F6FAF7}
+.vx-t-in:checked ~ .vx-t-bg{background:#EAF6EE;box-shadow:inset 3px 0 0 var(--color-brand)}
+.vx-t-radio{grid-column:1;grid-row:1;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;border:1.5px solid #8E9D95;background:#fff;transition:border-color .15s}
+.vx-t-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--color-brand);transform:scale(0);transition:transform .15s}
+.vx-t-in:checked ~ .vx-t-radio{border-color:var(--color-brand)}
+.vx-t-in:checked ~ .vx-t-radio::after{transform:scale(1)}
+.vx-t-in:focus-visible ~ .vx-t-radio{outline:2px solid var(--color-brand);outline-offset:3px}
+.vx-t-name{grid-column:2;grid-row:1;margin:0;font-family:inherit;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.005em;color:var(--color-ink)}
+.vx-t-specs{grid-column:2;grid-row:2;font-size:14.5px;color:var(--vx-t-muted)}
+.vx-t-c{white-space:nowrap}
+/* the users cell can hold a phrase ("do 5 používateľov súčasne"): let it wrap in the stacked rows */
+.vx-t-c:first-child{white-space:normal}
+.vx-t-c:not(:last-child)::after{content:"\00a0· ";white-space:normal}
+.vx-t-note{grid-column:2 / span 2;grid-row:3;font-size:13.5px;line-height:1.4;color:var(--vx-t-muted);text-wrap:pretty}
+.vx-t-note-u{display:none;font-weight:600;color:var(--color-ink)}
+.vx-t-price{grid-column:3;grid-row:1 / span 2;text-align:right}
+.vx-t-amt{display:block;font-family:var(--font-display);font-size:29px;font-weight:600;line-height:1.05;letter-spacing:-.025em;white-space:nowrap}
+.vx-t-per{display:block;margin-top:3px;max-width:60px;margin-left:auto;font-size:12px;line-height:1.25;color:var(--vx-t-muted)}
+
+/* "Potrebujete viac?": plain last row, not a choice */
+.vx-t-more{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;row-gap:3px;padding-block:15px 8px;border-bottom:1px solid var(--color-line)}
+.vx-t-more .vx-t-name,.vx-t-desc,.vx-t-write{grid-column:2}
+.vx-t-desc{margin:0;font-size:14.5px;color:var(--vx-t-muted);text-wrap:pretty}
+.vx-t-write{justify-self:start;display:inline-flex;align-items:center;min-height:44px;color:var(--color-brand);font-size:15px;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.vx-t-write:hover{color:var(--color-brand);text-decoration-thickness:2px}
+.vx-t-write:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px;border-radius:4px}
+
+/* included checklist (table footer) */
+.vx-t-incl{flex:1;padding:16px var(--vx-t-pad) 18px;background:#F6F8F7}
+.vx-t-incl-h{margin:0;font-family:inherit;font-size:14px;font-weight:600;line-height:1.3;letter-spacing:0;color:var(--color-brand)}
+.vx-t-incl ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0 24px;margin:8px 0 0;padding:0;list-style:none}
+.vx-t-incl li{display:flex;align-items:flex-start;gap:10px;min-height:36px;padding-block:7px;font-size:15px;font-weight:500;line-height:1.4}
+.vx-t-incl li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;background:#19A857;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.5 9.5l3.5 3.5 7.5-8' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3.5 9.5l3.5 3.5 7.5-8' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* very narrow phones: price beside the name only, spec line uses the full width */
+@container vxt (max-width:299px){
+  .vx-t-price{grid-row:1}
+  .vx-t-specs{grid-column:2 / span 2}
+}
+@container vxt (min-width:480px){
+  .vx-t-per{max-width:none;white-space:nowrap}
+}
+
+/* table mode: real columns */
+@container vxt (min-width:590px){
+  .vx-t{--vx-t-pad:20px}
+  .vx-t-cols{display:grid;grid-template-columns:22px minmax(0,1fr) 76px 38px 46px 90px 110px;column-gap:8px;align-items:center}
+  .vx-t-head{padding-block:9px;background:#F6F8F7;border-bottom:1px solid var(--color-line);font-size:12.5px;font-weight:500;color:var(--vx-t-muted)}
+  .vx-t-head-p{text-align:right;white-space:nowrap}
+  .vx-t-row{row-gap:0;min-height:76px;padding-block:13px}
+  .vx-t-in{top:50%;transform:translateY(-50%)}
+  .vx-t-radio,.vx-t-name,.vx-t-price{grid-column:auto;grid-row:auto;margin-top:0}
+  .vx-t-name{font-size:16px}
+  .vx-t-specs{display:contents;color:inherit}
+  .vx-t-c{display:block;position:relative;white-space:normal}
+  .vx-t-c:not(:last-child)::after{content:none}
+  .vx-t-n{font-size:15px;font-weight:600;line-height:22px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--color-ink)}
+  /* units and "mesačne bez DPH" are covered by the column labels: kept for screen readers and copy */
+  .vx-t-u,.vx-t-per{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
+  .vx-t-price{position:relative}
+  .vx-t-amt{font-size:32px}
+  /* row with a second line: cells on line 1, note under them, radio and price centred over both */
+  .vx-t-row-n{row-gap:3px}
+  .vx-t-row-n .vx-t-radio{grid-column:1;grid-row:1 / span 2}
+  .vx-t-row-n .vx-t-name{grid-column:2;grid-row:1}
+  .vx-t-row-n .vx-t-c:nth-child(1){grid-column:3;grid-row:1}
+  .vx-t-row-n .vx-t-c:nth-child(2){grid-column:4;grid-row:1}
+  .vx-t-row-n .vx-t-c:nth-child(3){grid-column:5;grid-row:1}
+  .vx-t-row-n .vx-t-c:nth-child(4){grid-column:6;grid-row:1}
+  .vx-t-row-n .vx-t-price{grid-column:7;grid-row:1 / span 2}
+  .vx-t-note{grid-column:2 / 7;grid-row:2}
+  .vx-t-note-u{display:inline}
+  .vx-t-more{row-gap:0;min-height:76px;padding-block:13px}
+  .vx-t-more .vx-t-name{grid-column:2}
+  .vx-t-desc{grid-column:3 / span 4;font-size:14px}
+  .vx-t-write{grid-column:7;justify-self:end}
+  .vx-t-incl{padding-block:16px 18px}
+}
+
+/* roomier columns when the table has the whole panel width (tablet, small laptop) */
+@container vxt (min-width:760px){
+  .vx-t{--vx-t-pad:24px}
+  .vx-t-cols{grid-template-columns:22px minmax(0,1fr) 86px 70px 76px 98px 114px;column-gap:12px}
+  .vx-t-head{font-size:13px}
+  .vx-t-name{font-size:17px}
+  .vx-t-n{font-size:16px}
+  .vx-t-amt{font-size:34px}
+  .vx-t-desc{font-size:14.5px}
+}
+
+/* ==========================================================================
+   3. SCREEN  (decorative remote-desktop session, aria-hidden)
+   ========================================================================== */
+.vx-stage{container-type:inline-size}
+.vx-screen{--vx-h:46em;position:relative;height:var(--vx-h);font-size:clamp(8px,calc(100cqw / 58),11.5px);font-family:"Segoe UI",Arial,Helvetica,sans-serif;line-height:1.3;color:#1c2632;text-align:left;border-radius:16px;overflow:hidden;background:radial-gradient(90% 80% at 90% 4%,rgba(104,176,200,.5) 0,rgba(104,176,200,0) 62%),linear-gradient(160deg,#1f5a78 0,#17425c 52%,#0f2c44 100%);-webkit-user-select:none;user-select:none;cursor:default}
+.vx-screen svg{flex:none;width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.vx-conn{position:absolute;z-index:5;top:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.6em;height:2.5em;padding:0 .2em 0 .9em;background:#2d5c9a;color:#fff;border-radius:0 0 .55em .55em;box-shadow:0 .2em .9em rgba(0,0,0,.4);white-space:nowrap}
+.vx-conn-host{padding:0 1.8em 0 .3em;font-size:1.1em}
+.vx-conn-btn{display:grid;place-items:center;width:2.3em;height:2.5em}
+.vx-icons{position:absolute;top:4.6em;left:1em;display:grid;gap:1.4em;width:6em;margin:0;padding:0;list-style:none;text-align:center;color:#fff}
+.vx-icons li{display:grid;justify-items:center;gap:.4em}
+.vx-icons span{font-size:.98em;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.vx-tile{display:grid;place-items:center;width:3em;height:3em;border-radius:.6em;color:#fff;box-shadow:0 .2em .5em rgba(0,0,0,.3)}
+.vx-tile svg{width:1.8em;height:1.8em}
+.vx-tile-a{background:#2a6cc0}.vx-tile-b{background:#d99a2b}.vx-tile-c{background:#5f7586}.vx-tile-d{background:#2f8f6b}
+.vx-win{position:absolute;display:flex;flex-direction:column;background:#fff;border:1px solid #6f8497;border-radius:.7em;overflow:hidden;box-shadow:0 1.4em 3.2em rgba(4,16,28,.5)}
+.vx-tb{flex:none;display:flex;align-items:center;gap:.7em;height:2.7em;padding-left:.9em;background:#eef1f4;border-bottom:1px solid #d7dde3}
+.vx-tb b{flex:1;min-width:0;font-size:1.08em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vx-tb-ic{width:1.5em;height:1.5em;border-radius:.3em;display:grid;place-items:center;color:#fff}
+.vx-tb-ic svg{width:1.1em;height:1.1em}
+.vx-ctl{display:flex;color:#3b4654}
+.vx-ctl i{display:grid;place-items:center;width:3em;height:2.7em}
+.vx-ctl svg{width:1.2em;height:1.2em}
+.vx-app{top:3.9em;left:7.8em;right:2.4em;bottom:7.2em}
+.vx-menu{flex:none;display:flex;gap:1.6em;padding:.5em 1.1em;border-bottom:1px solid #e3e8ed;white-space:nowrap}
+.vx-menu span{font-size:1.06em;color:#2b3542}
+.vx-tools{flex:none;display:flex;align-items:center;gap:.6em;padding:.6em 1em;background:#f8fafb;border-bottom:1px solid #dfe5ea;white-space:nowrap}
+.vx-tool{display:flex;align-items:center;gap:.45em;height:2.3em;padding:0 .8em;border:1px solid #cfd7de;border-radius:.35em;background:#fff;color:#2b3542}
+.vx-tool span{font-size:1.04em}
+.vx-tool-pri{background:#2a6cc0;border-color:#2a6cc0;color:#fff}
+.vx-find{margin-left:auto;display:flex;align-items:center;gap:.5em;width:13em;height:2.3em;padding:0 .7em;border:1px solid #cfd7de;border-radius:.35em;background:#fff;color:#7a8794}
+.vx-find span{font-size:1.02em}
+.vx-body{flex:1;min-height:0;display:flex;overflow:hidden}
+.vx-nav{flex:none;width:10.6em;padding:.7em 0;background:#f6f8fa;border-right:1px solid #dfe5ea;white-space:nowrap}
+.vx-nav em{display:block;padding:.6em 1.2em .35em;font-style:normal;font-size:.88em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6c7986}
+.vx-nav span{display:block;padding:.42em 1.1em;font-size:1.06em;color:#2b3542}
+.vx-nav .vx-on{background:#dce9f8;box-shadow:inset .25em 0 0 #2a6cc0;font-weight:600;color:#17427a}
+.vx-grid{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.vx-row{flex:none;display:grid;grid-template-columns:6.4em minmax(0,1fr) 6.8em 7em 7.9em;align-items:center;height:2.56em;padding:0 .4em 0 1em;border-bottom:1px solid #edf0f3;white-space:nowrap}
+.vx-row span{font-size:1.04em;overflow:hidden;text-overflow:ellipsis;padding-right:.6em}
+.vx-row .vx-num{text-align:right;font-variant-numeric:tabular-nums;padding-right:1.4em}
+.vx-row-h{height:2.4em;background:#f1f4f7;border-bottom:1px solid #d7dde3;font-weight:600;color:#3b4654}
+.vx-row-sel{background:#e6f0fb}
+.vx-st{display:flex;align-items:center;gap:.5em}
+.vx-st::before{content:"";flex:none;width:.7em;height:.7em;border-radius:50%;background:#2f9e5b}
+.vx-st-w::before{background:#e0a21b}.vx-st-r::before{background:#d2463c}
+.vx-sb{flex:none;display:flex;justify-content:space-between;gap:1em;padding:.45em 1em;background:#f1f4f7;border-top:1px solid #d7dde3;color:#4a5663;white-space:nowrap}
+.vx-sb span{font-size:.98em}
+.vx-perf{right:1.4em;bottom:4.9em;width:29em;border-color:#5e7386}
+.vx-perf-b{padding:1em 1.2em .9em}
+.vx-srv{display:flex;align-items:center;gap:.8em;padding-bottom:.9em;border-bottom:1px solid #e3e8ed}
+.vx-srv-ic{display:grid;place-items:center;width:2.8em;height:2.8em;border-radius:.5em;background:#e7f3ec;color:#0b7a3b}
+.vx-srv-ic svg{width:1.7em;height:1.7em}
+.vx-srv div{flex:1;min-width:0}
+.vx-srv strong{display:block;font-size:1.4em;line-height:1.2}
+.vx-srv small{display:block;font-size:1.08em;color:#5b6875}
+.vx-run{display:flex;align-items:center;gap:.45em;font-size:1.08em;font-weight:600;color:#1d7a47;white-space:nowrap}
+.vx-run::before{content:"";width:.7em;height:.7em;border-radius:50%;background:#2f9e5b}
+.vx-meter{display:grid;grid-template-columns:5.4em 10.2em minmax(0,1fr) 4em;align-items:center;column-gap:.6em;padding:.6em 0;border-bottom:1px solid #edf0f3;white-space:nowrap}
+.vx-meter>span{font-size:1.08em;color:#5b6875}
+.vx-meter>b{font-size:1.5em;font-weight:700;letter-spacing:-.01em;color:#131c26}
+.vx-meter>i{font-style:normal;font-size:1.08em;text-align:right;font-variant-numeric:tabular-nums;color:#2b3542}
+.vx-bar{height:.7em;border-radius:.35em;background:#e3e9ee;overflow:hidden}
+.vx-bar::before{content:"";display:block;height:100%;border-radius:inherit;background:#2a6cc0;transition:width .35s ease}
+.vx-bar-ram::before{width:var(--vx-ram)}.vx-bar-disk::before{width:var(--vx-disk)}
+.vx-meter .vx-spark{width:100%;height:1.9em;stroke:#2a6cc0;stroke-width:1.4}
+.vx-perf-f{display:flex;justify-content:space-between;gap:1em;padding-top:.8em;color:#4a5663;white-space:nowrap}
+.vx-perf-f span{font-size:1.05em}
+.vx-perf-f span span{font-size:1em}
+.vx-task{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.5em;height:3.5em;padding:0 1em;background:rgba(10,22,34,.82);color:#fff;white-space:nowrap}
+.vx-start{display:grid;place-items:center;width:2.6em;height:2.6em;border-radius:.4em;background:rgba(255,255,255,.1)}
+.vx-tsearch{display:flex;align-items:center;gap:.5em;width:13em;height:2.3em;margin:0 .6em 0 .2em;padding:0 .8em;border-radius:1.2em;background:rgba(255,255,255,.12);color:#c9d6e2}
+.vx-tsearch span{font-size:1.02em}
+.vx-tapp{position:relative;display:grid;place-items:center;width:3em;height:3em;border-radius:.4em;background:rgba(255,255,255,.09)}
+.vx-tapp::after{content:"";position:absolute;bottom:.15em;left:.9em;right:.9em;height:.22em;border-radius:.2em;background:#7fb6f0}
+.vx-tapp .vx-tile{width:1.9em;height:1.9em;border-radius:.35em;box-shadow:none}
+.vx-tapp .vx-tile svg{width:1.2em;height:1.2em}
+.vx-tray{margin-left:auto;display:flex;align-items:center;gap:1em;color:#e6edf3}
+.vx-clock{text-align:right;line-height:1.2}
+.vx-clock span{display:block;font-size:.98em}
+/* plan shown on the screen: one attribute on the block root, set by VpsPlanScope */
+.vx-root{--vx-ram:42%;--vx-disk:25%}
+.vx-root[data-plan="2"]{--vx-ram:39%;--vx-disk:28%}
+.vx-root[data-plan="3"]{--vx-ram:43%;--vx-disk:35%}
+.vx-p2,.vx-p3{display:none}
+.vx-root[data-plan="2"] .vx-p1,.vx-root[data-plan="3"] .vx-p1{display:none}
+.vx-root[data-plan="2"] .vx-p2,.vx-root[data-plan="3"] .vx-p3{display:inline}
+
+/* narrow screen (desktop column, phones): crop instead of shrinking the type.
+   Two windows stacked with a small overlap: invoices on top, server size below. */
+@container (max-width:599px){
+  .vx-screen{font-size:clamp(7.2px,calc(100cqw / 31),11.5px);--vx-h:46em}
+  .vx-icons,.vx-nav,.vx-tsearch,.vx-find,.vx-menu,.vx-sb{display:none}
+  .vx-app{left:.8em;right:3em;top:3.5em;bottom:21.2em}
+  .vx-perf{right:.8em;left:auto;bottom:4.6em;width:min(30em,calc(100% - 3.8em))}
+  .vx-perf-b{padding-top:.8em}
+  .vx-srv{padding-bottom:.7em}
+  .vx-meter{padding:.42em 0}
+}
+@container (max-width:449px){
+  .vx-row{grid-template-columns:6.4em minmax(0,1fr) 7em 7.9em}
+  .vx-row .vx-d,.vx-tool-x{display:none}
+}
+@container (max-width:399px){
+  .vx-app{right:.8em}
+}
+@media (prefers-reduced-motion:reduce){.vx-t-bg,.vx-t-radio,.vx-t-radio::after,.vx-bar::before{transition:none}}

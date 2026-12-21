@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <SiteHeader anchorBase="/" showNotice={false} />
+      <SiteHeader anchorBase="/" />
       <main
         id="obsah"
         tabIndex={-1}
