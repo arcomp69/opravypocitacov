@@ -34,9 +34,14 @@ const TILES: readonly HeroTile[] = [
   },
   {
     href: "#servery",
-    title: <>Servery so zálohou a&nbsp;monitoringom</>,
-    text: <>U&nbsp;vás vo firme, v&nbsp;dátovom centre alebo ako virtuálny server.</>,
-    cta: "Porovnať varianty",
+    title: <>Virtuálny server od&nbsp;40&nbsp;€ mesačne</>,
+    text: (
+      <>
+        Vrátane licencie Windows Server, záloh a&nbsp;správy. Alebo server u&nbsp;vás vo firme či
+        v&nbsp;dátovom centre.
+      </>
+    ),
+    cta: "Pozrieť cenník",
     illustration: <HeroRack />,
     tileClassName: "bg-white text-ink hover:text-ink",
     artClassName: "bg-[linear-gradient(180deg,#EEF1EF_0,#FFFFFF_100%)]",
@@ -112,7 +117,8 @@ export function Hero() {
               <div className={cn("px-[18px] pt-[30px]", tile.artClassName)}>
                 {tile.illustration}
               </div>
-              <div className="flex flex-col items-start gap-2.5 px-[30px] pt-[26px] pb-8">
+              {/* The text grows, so the button-like labels of the three tiles sit on one line. */}
+              <div className="flex flex-1 flex-col items-start gap-2.5 px-[30px] pt-[26px] pb-8">
                 <h2 className="text-[clamp(24px,2.1vw,30px)] leading-[1.18] tracking-[-0.015em]">
                   {/* Only the title is the link; its ::after covers the whole tile. */}
                   <a
@@ -122,7 +128,7 @@ export function Hero() {
                     {tile.title}
                   </a>
                 </h2>
-                <p className={cn("m-0 text-[17px] leading-normal", tile.textClassName)}>
+                <p className={cn("m-0 flex-1 text-[17px] leading-normal", tile.textClassName)}>
                   {tile.text}
                 </p>
                 <span

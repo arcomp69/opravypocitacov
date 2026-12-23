@@ -252,7 +252,8 @@ export function EsetMock() {
           </Icon>
         </div>
 
-        <div className="flex">
+        {/* The explicit height (the content is exactly this tall at every width) lets the body be skipped off screen. */}
+        <div className="skip-offscreen flex h-[344px]">
           {/* Collapsed main menu */}
           <div className="flex w-7 flex-none flex-col bg-[#363A40] pt-1 text-[#AEB6BB] @[420px]:w-[34px] @[570px]:w-10">
             {NAV.map((item) => (

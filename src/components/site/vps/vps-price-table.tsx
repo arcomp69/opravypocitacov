@@ -1,3 +1,5 @@
+import { ServerBezel } from "@/components/site/server-shell";
+
 /** One server configuration row of the price table. */
 export interface VpsPlan {
   name: string;
@@ -41,6 +43,8 @@ export interface VpsCustomRow {
 
 export interface VpsPriceTableProps {
   title: string;
+  /** One line under the title: what the server is used for. */
+  note: string;
   /** Radio name shared by the plan rows. */
   radioName: string;
   columns: VpsTableColumns;
@@ -124,6 +128,7 @@ function PlanRow({ plan, value, radioName, units, checked }: PlanRowProps) {
 /** Light price table window: three selectable plans, a custom-quote row and the included list. */
 export function VpsPriceTable({
   title,
+  note,
   radioName,
   columns,
   units,
@@ -134,13 +139,16 @@ export function VpsPriceTable({
 }: VpsPriceTableProps) {
   return (
     <div className="vx-main">
-      <div className="vx-bezel">
+      <ServerBezel>
         <div className="vx-t">
           <div className="vx-t-bar">
             <TitleIcon />
-            <h4 className="vx-t-title" id={TITLE_ID}>
-              {title}
-            </h4>
+            <div className="vx-t-heading">
+              <h4 className="vx-t-title" id={TITLE_ID}>
+                {title}
+              </h4>
+              <p className="vx-t-sub">{note}</p>
+            </div>
           </div>
 
           <div className="vx-t-plans" role="radiogroup" aria-labelledby={TITLE_ID}>
@@ -182,7 +190,7 @@ export function VpsPriceTable({
             </ul>
           </div>
         </div>
-      </div>
+      </ServerBezel>
     </div>
   );
 }

@@ -291,7 +291,7 @@ export function KerioMock() {
     <div
       aria-hidden="true"
       data-nosnippet=""
-      className="@container flex min-h-[380px] min-w-0 max-w-[740px] flex-[4_1_280px] overflow-hidden rounded-2xl border border-[#B7C6DC] bg-[#C7D9F5] text-left"
+      className="skip-offscreen @container flex min-h-[380px] min-w-0 max-w-[740px] flex-[4_1_280px] overflow-hidden rounded-2xl border border-[#B7C6DC] bg-[#C7D9F5] text-left"
     >
       <div className="flex min-w-0 flex-1 flex-col [font-family:Tahoma,'Segoe_UI',Arial,Helvetica,sans-serif] text-[11px] leading-[17px] text-[#1A1A1A] @[320px]:text-[12px] @[320px]:leading-[18px]">
         <div className="flex items-center gap-2 border-b border-[#A9BBD6] bg-white px-3 py-[6px] @[430px]:gap-2.5 @[430px]:py-[7px]">

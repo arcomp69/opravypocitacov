@@ -231,7 +231,7 @@ export function Microsoft365Mock() {
     <div
       aria-hidden="true"
       data-nosnippet=""
-      className={`@container flex min-h-[400px] min-w-0 max-w-[740px] flex-[4_1_280px] flex-col overflow-hidden rounded-2xl border border-[#D6D6D6] bg-white text-left leading-[1.35] text-[#242424] antialiased select-none ${FONT}`}
+      className={`skip-offscreen @container flex min-h-[400px] min-w-0 max-w-[740px] flex-[4_1_280px] flex-col overflow-hidden rounded-2xl border border-[#D6D6D6] bg-white text-left leading-[1.35] text-[#242424] antialiased select-none ${FONT}`}
     >
       <TopBar />
       <div className="flex min-h-0 flex-[1_1_0]">

@@ -368,7 +368,7 @@ export function AcronisMock() {
       style={{ fontFamily: CONSOLE_FONT }}
       className="@container overflow-hidden rounded-2xl border border-[#D3DBE7] bg-white select-none"
     >
-      <div className="flex h-[380px] items-stretch overflow-hidden">
+      <div className="skip-offscreen flex h-[380px] items-stretch overflow-hidden">
         <ConsoleNav />
         <DeviceList />
         <PlanPanel />

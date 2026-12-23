@@ -1,5 +1,13 @@
 import "./vps-panel.css";
-import { ButtonLink } from "@/components/site/ui";
+import {
+  ServerBezel,
+  ServerCta,
+  ServerIntro,
+  ServerShell,
+} from "@/components/site/server-shell";
+import { VpsConnectPlay } from "@/components/site/vps/vps-connect-play";
+import { VpsStepInputs, VpsStepList } from "@/components/site/vps/vps-connect-scene";
+import type { VpsStep } from "@/components/site/vps/vps-connect-scene";
 import { VpsPlanScope } from "@/components/site/vps/vps-plan-scope";
 import { VpsPriceTable } from "@/components/site/vps/vps-price-table";
 import type {
@@ -17,6 +25,8 @@ export interface VpsPanelProps {
   description: string;
   /** Heading of the price table window. */
   tableTitle: string;
+  /** One line under the table heading: what the server is used for. */
+  tableNote: string;
   columns: VpsTableColumns;
   units: VpsTableUnits;
   plans: readonly VpsPlan[];
@@ -24,6 +34,8 @@ export interface VpsPanelProps {
   /** Small heading above the included list ("V cene každého servera"). */
   includedLabel: string;
   included: readonly string[];
+  /** The three steps of getting to the server, shown under the screen. */
+  steps: readonly [VpsStep, VpsStep, VpsStep];
   /** Label of the main button. */
   ctaLabel: string;
   /** Label of the secondary link under the button. */
@@ -31,41 +43,35 @@ export interface VpsPanelProps {
 }
 
 const RADIO_NAME = "vx-plan";
+const STEP_RADIO_NAME = "vx-step";
 
-/** Dark detail panel of the VPS variant: price table, decorative remote desktop and the two links. */
+/** Dark detail panel of the VPS variant: price table, the screen with its three connection steps, and the two links. */
 export function VpsPanel({
   eyebrow,
   title,
   description,
   tableTitle,
+  tableNote,
   columns,
   units,
   plans,
   custom,
   includedLabel,
   included,
+  steps,
   ctaLabel,
   helpLabel,
 }: VpsPanelProps) {
   return (
-    <div className="vx-panel mt-4 flex flex-wrap items-center gap-x-[clamp(32px,5vw,72px)] gap-y-8 rounded-3xl bg-[linear-gradient(150deg,#1B3528_0,#10201A_55%,#0C1813_100%)] p-[clamp(22px,4vw,56px)] text-white shadow-[0_2px_4px_rgba(16,28,23,0.06),0_22px_54px_rgba(16,28,23,0.18)]">
+    <ServerShell className="vx-panel">
       <VpsPlanScope id="vx-vps" radioName={RADIO_NAME}>
         <VpsSprite />
-        <div className="vx-intro">
-          <div className="vx-intro-h">
-            <p className="text-[15px] font-semibold text-[#7FDCA6]">{eyebrow}</p>
-            <h3 className="mt-2 text-[clamp(28px,2.8vw,44px)] leading-[1.1] tracking-[-0.022em]">
-              {title}
-            </h3>
-          </div>
-          <p className="vx-lead text-[clamp(17px,1.4vw,20px)] leading-normal text-[#D3DDD7]">
-            {description}
-          </p>
-        </div>
+        <ServerIntro eyebrow={eyebrow} title={title} description={description} />
 
         <div className="vx-lay">
           <VpsPriceTable
             title={tableTitle}
+            note={tableNote}
             radioName={RADIO_NAME}
             columns={columns}
             units={units}
@@ -75,28 +81,16 @@ export function VpsPanel({
             included={included}
           />
           <div className="vx-side">
-            <div className="vx-bezel">
+            <VpsConnectPlay radioName={STEP_RADIO_NAME} />
+            <VpsStepInputs radioName={STEP_RADIO_NAME} />
+            <ServerBezel>
               <VpsScreenMock />
-            </div>
-            <div className="vx-cta">
-              <ButtonLink
-                href="#kontakt"
-                variant="light"
-                size="lg"
-                className="focus-visible:outline-brand-bright"
-              >
-                {ctaLabel}
-              </ButtonLink>
-              <a
-                href="#kontakt"
-                className="inline-flex min-h-11 items-center text-[15px] font-semibold text-white underline decoration-1 underline-offset-[5px] hover:text-white hover:decoration-2 focus-visible:outline-brand-bright"
-              >
-                {helpLabel}
-              </a>
-            </div>
+            </ServerBezel>
+            <VpsStepList steps={steps} />
+            <ServerCta ctaLabel={ctaLabel} helpLabel={helpLabel} />
           </div>
         </div>
       </VpsPlanScope>
-    </div>
+    </ServerShell>
   );
 }

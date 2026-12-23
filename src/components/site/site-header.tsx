@@ -50,7 +50,8 @@ export function SiteHeader({ anchorBase = "", current }: SiteHeaderProps) {
       </a>
       <header className="border-b border-line bg-white">
         <div className="container-site flex flex-wrap items-center gap-x-7 gap-y-1 py-2.5 max-[360px]:gap-x-3">
-          <Link href="/" aria-label="AR COMP, úvod" className="flex min-h-11 items-center">
+          {/* No prefetch: on the homepage it would download the page a second time. */}
+          <Link href="/" prefetch={false} aria-label="AR COMP, úvod" className="flex min-h-11 items-center">
             <Image
               src="/logo.png"
               alt="AR COMP"

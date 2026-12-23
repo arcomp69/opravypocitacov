@@ -18,7 +18,7 @@ const wixText = Wix_Madefor_Text({
 const SITE_NAME = "AR COMP";
 const title = "IT služby pre firmy – Trenčín, Nitra | AR COMP";
 const description =
-  "IT služby pre firmy v Trenčíne, Nitre a okolí od roku 2006: servisné zmluvy, správa PC a sietí, servery, Microsoft 365 a prenájom tlačiarní od 45 €.";
+  "IT služby pre firmy v Trenčíne a Nitre od roku 2006: servisné zmluvy, správa PC a sietí, Microsoft 365, virtuálne servery od 40 € a prenájom tlačiarní od 45 €.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.arcomp.sk"),

@@ -39,7 +39,7 @@ const jsonLd = {
       logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 778, height: 263 },
       image: `${SITE}/logo.png`,
       description:
-        "IT služby pre firmy v Trenčíne, Nitre a okolí. Servisné zmluvy, IT outsourcing, servery, siete, licencie Microsoft 365, Sophos, ESET, Acronis a prenájom tlačiarní EPSON a Konica Minolta.",
+        "IT služby pre firmy v Trenčíne, Nitre a okolí. Servisné zmluvy, IT outsourcing, virtuálne servery (VPS), siete, licencie Microsoft 365, Sophos, ESET, Acronis a prenájom tlačiarní EPSON a Konica Minolta.",
       email: CONTACT.email,
       telephone: TEL,
       foundingDate: "2006-05-16",
@@ -57,6 +57,7 @@ const jsonLd = {
         "IT outsourcing",
         "Správa počítačových sietí",
         "Správa serverov",
+        "Virtuálne servery (VPS)",
         "VPN",
         "Kybernetická bezpečnosť",
         "Zálohovanie dát",
@@ -87,6 +88,24 @@ const jsonLd = {
             "@type": "Offer",
             itemOffered: { "@type": "Service", name, provider: { "@id": ORG_ID } },
           })),
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Prenájom virtuálnych serverov (VPS) so správou",
+              description:
+                "Virtuálny server s licenciou Windows Server, dennými zálohami, monitoringom a VPN pre zamestnancov.",
+              provider: { "@id": ORG_ID },
+            },
+            // The lowest price of the list in servers.tsx.
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              minPrice: 40,
+              priceCurrency: "EUR",
+              valueAddedTaxIncluded: false,
+              referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+            },
+          },
           {
             "@type": "Offer",
             itemOffered: {

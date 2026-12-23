@@ -282,7 +282,7 @@ export function SophosMock() {
     <div
       aria-hidden="true"
       data-nosnippet=""
-      className="@container flex min-h-[380px] min-w-0 max-w-[740px] flex-[4_1_280px] overflow-hidden rounded-2xl border border-[#C5CDD7] bg-[#EDF0F4] text-left"
+      className="skip-offscreen @container flex min-h-[380px] min-w-0 max-w-[740px] flex-[4_1_280px] overflow-hidden rounded-2xl border border-[#C5CDD7] bg-[#EDF0F4] text-left"
     >
       <div className="flex min-w-0 flex-1 [font-family:'Segoe_UI',Roboto,Arial,Helvetica,sans-serif] text-[11px] leading-[16px] text-[#22303F] @[320px]:text-[12px] @[320px]:leading-[17px]">
         {/* The menu is absolutely positioned so that it is cropped and never sets the card height. */}

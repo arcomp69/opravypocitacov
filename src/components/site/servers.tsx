@@ -1,13 +1,24 @@
 import type { ReactNode } from "react";
-import { ServerDcIllustration } from "@/components/site/illustrations/server-dc";
-import { ServerOnpremIllustration } from "@/components/site/illustrations/server-onprem";
 import {
   ServerDcTabIcon,
   ServerOnpremTabIcon,
   ServerVpsTabIcon,
 } from "@/components/site/illustrations/server-tab-icons";
-import { ServerPanel } from "@/components/site/server-panel";
+import { DcScreenMock } from "@/components/site/physical/dc-screen-mock";
+import {
+  BackupFeatureIcon,
+  ChassisFeatureIcon,
+  MonitoringFeatureIcon,
+  NetworkFeatureIcon,
+  OnsiteFeatureIcon,
+  PowerFeatureIcon,
+  RemoteFeatureIcon,
+  SecurityFeatureIcon,
+} from "@/components/site/physical/feature-icons";
+import { OnpremScreenMock } from "@/components/site/physical/onprem-screen-mock";
+import { PhysicalPanel } from "@/components/site/physical/physical-panel";
 import { ServerTabs } from "@/components/site/server-tabs";
+import type { VpsStep } from "@/components/site/vps/vps-connect-scene";
 import { VpsPanel } from "@/components/site/vps/vps-panel";
 import type { VpsPlan } from "@/components/site/vps/vps-price-table";
 
@@ -22,9 +33,25 @@ interface ServerVariant {
   panel: ReactNode;
 }
 
+/** How a customer gets to the server; shown under the screen of the VPS panel. */
+const VPS_STEPS: readonly [VpsStep, VpsStep, VpsStep] = [
+  {
+    label: "Zapnete VPN",
+    text: "Zapnete VPN. Spojenie so serverom je šifrované.",
+  },
+  {
+    label: "Vzdialená plocha",
+    text: "Otvoríte vzdialenú plochu a\u00a0prihlásite sa.",
+  },
+  {
+    label: "Váš program",
+    text: "Pracujete ako na počítači v\u00a0kancelárii.",
+  },
+];
+
 const VPS_PLANS: readonly VpsPlan[] = [
   {
-    name: "Jednoosobové účtovníctvo",
+    name: "Jednoosobová firma",
     price: "40\u00a0€",
     users: "1",
     usersUnit: "používateľ",
@@ -33,7 +60,7 @@ const VPS_PLANS: readonly VpsPlan[] = [
     disk: "150\u00a0GB SSD",
   },
   {
-    name: "Malá účtovná kancelária",
+    name: "Malá kancelária",
     price: "80\u00a0€",
     users: "2",
     usersUnit: "používatelia",
@@ -42,7 +69,7 @@ const VPS_PLANS: readonly VpsPlan[] = [
     disk: "300\u00a0GB SSD",
   },
   {
-    name: "Väčšia účtovná kancelária",
+    name: "Menšia firma",
     price: "150\u00a0€",
     users: "do\u00a05",
     usersUnit: "používateľov súčasne",
@@ -52,6 +79,11 @@ const VPS_PLANS: readonly VpsPlan[] = [
     note: "Jeden server alebo dva, výkon rozdelíme podľa potreby.",
   },
 ];
+
+/** Secondary link of every panel. */
+const HELP_LABEL = "Neviem si vybrať, poraďte mi";
+/** Heading of the feature window of the two variants without a public price list. */
+const FEATURES_TITLE = "Čo služba zahŕňa";
 
 const VARIANTS: readonly ServerVariant[] = [
   {
@@ -67,6 +99,7 @@ const VARIANTS: readonly ServerVariant[] = [
           "Firemný server bez investície do vlastného hardvéru. Pripravíme ho, spravujeme a\u00a0zálohujeme. Vy sa pripájate odkiaľkoľvek a\u00a0platíte mesačne."
         }
         tableTitle="Koľko stojí virtuálny server"
+        tableNote="Na účtovníctvo, ekonomický systém, sklad, mzdy aj iný firemný program pre Windows."
         columns={{
           server: "Server",
           users: "Používatelia",
@@ -92,8 +125,9 @@ const VARIANTS: readonly ServerVariant[] = [
           "Monitoring 24/7 a\u00a0aktualizácie",
           "Vlastná sieť a\u00a0VPN pre zamestnancov",
         ]}
+        steps={VPS_STEPS}
         ctaLabel={"Mám záujem o\u00a0virtuálny server"}
-        helpLabel="Neviem si vybrať, poraďte mi"
+        helpLabel={HELP_LABEL}
       />
     ),
   },
@@ -103,20 +137,23 @@ const VARIANTS: readonly ServerVariant[] = [
     tabNote: "Dell PowerEdge vo vašej firme",
     icon: <ServerOnpremTabIcon />,
     panel: (
-      <ServerPanel
+      <PhysicalPanel
+        id="server-onprem"
         eyebrow="Server vo vašej firme"
         title={"Fyzický server u\u00a0vás"}
         description={
           "Dell PowerEdge priamo vo vašich priestoroch. Plná kontrola nad dátami a\u00a0minimálna latencia, ideálne pre firmy s\u00a0internými aplikáciami."
         }
+        featuresTitle={FEATURES_TITLE}
         features={[
-          "Servery Dell PowerEdge",
-          "Inštalácia a\u00a0správa na mieste",
-          "Zálohovanie cez Acronis",
-          "Monitoring 24/7",
+          { label: "Servery Dell PowerEdge", icon: <ChassisFeatureIcon /> },
+          { label: "Inštalácia a\u00a0správa na mieste", icon: <OnsiteFeatureIcon /> },
+          { label: "Zálohovanie cez Acronis", icon: <BackupFeatureIcon /> },
+          { label: "Monitoring 24/7", icon: <MonitoringFeatureIcon /> },
         ]}
-        illustration={<ServerOnpremIllustration />}
+        screen={<OnpremScreenMock />}
         ctaLabel={"Mám záujem o\u00a0cenovú ponuku"}
+        helpLabel={HELP_LABEL}
       />
     ),
   },
@@ -126,20 +163,23 @@ const VARIANTS: readonly ServerVariant[] = [
     tabNote: "Dedikovaný server bez starostí",
     icon: <ServerDcTabIcon />,
     panel: (
-      <ServerPanel
+      <PhysicalPanel
+        id="server-dc"
         eyebrow={"Dedikovaný server v\u00a0dátovom centre"}
         title={"Hosting v\u00a0dátovom centre"}
         description={
           "Dedikovaný server v\u00a0profesionálnom dátovom centre. Redundantné napájanie, klimatizácia a\u00a0konektivita bez starostí o\u00a0fyzickú infraštruktúru."
         }
+        featuresTitle={FEATURES_TITLE}
         features={[
-          "Redundantné napájanie",
-          "Garantovaná konektivita",
-          "Fyzická bezpečnosť dátového centra",
-          "Vzdialená správa",
+          { label: "Redundantné napájanie", icon: <PowerFeatureIcon /> },
+          { label: "Garantovaná konektivita", icon: <NetworkFeatureIcon /> },
+          { label: "Fyzická bezpečnosť dátového centra", icon: <SecurityFeatureIcon /> },
+          { label: "Vzdialená správa", icon: <RemoteFeatureIcon /> },
         ]}
-        illustration={<ServerDcIllustration />}
+        screen={<DcScreenMock />}
         ctaLabel={"Mám záujem o\u00a0cenovú ponuku"}
+        helpLabel={HELP_LABEL}
       />
     ),
   },

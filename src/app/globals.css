@@ -67,6 +67,14 @@
   padding-block: clamp(64px, 8vw, 116px);
 }
 
+/* Drawn product screens make up most of the page's elements. With this the browser skips their
+   layout and paint until they come near the viewport. Put it only on a box whose size does not
+   depend on its content (explicit height, or stretched by its parent): a skipped box is sized as
+   if it were empty, and an estimated size moves the page while it scrolls to an anchor. */
+@utility skip-offscreen {
+  content-visibility: auto;
+}
+
 @layer base {
   * {
     border-color: var(--color-line);
